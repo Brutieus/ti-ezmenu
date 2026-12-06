@@ -73,7 +73,7 @@ screensRoutes.post('/', async (c) => {
   const user = c.get('user')!;
   const body = (await c.req.json().catch(() => ({}))) as {
     name?: string;
-    play_mode?: 'loop' | 'browse';
+    play_mode?: 'loop' | 'browse' | 'static';
     rotation?: number;
     fit_mode?: 'contain' | 'cover';
     bg_color?: string;
@@ -93,7 +93,7 @@ screensRoutes.post('/', async (c) => {
 
   const id = crypto.randomUUID();
   const name = (body.name || `Screen ${(countRow?.c ?? 0) + 1}`).trim().slice(0, 80) || 'Menu Screen';
-  const playMode = body.play_mode === 'browse' ? 'browse' : 'loop';
+  const playMode = body.play_mode === 'browse' || body.play_mode === 'static' ? body.play_mode : 'loop';
   const rotation = body.rotation === 90 || body.rotation === 270 ? body.rotation : 0;
   const fitMode = body.fit_mode === 'cover' ? 'cover' : 'contain';
   const bgColor = /^#[0-9A-Fa-f]{6}$/.test(body.bg_color || '') ? body.bg_color! : '#0D0B09';
@@ -121,7 +121,7 @@ screensRoutes.patch('/:id', async (c) => {
 
   const body = (await c.req.json().catch(() => ({}))) as {
     name?: string;
-    play_mode?: 'loop' | 'browse';
+    play_mode?: 'loop' | 'browse' | 'static';
     rotation?: number;
     fit_mode?: 'contain' | 'cover';
     bg_color?: string;
@@ -129,7 +129,10 @@ screensRoutes.patch('/:id', async (c) => {
   };
 
   const name = typeof body.name === 'string' ? body.name.trim().slice(0, 80) || existing.name : existing.name;
-  const playMode = body.play_mode === 'browse' || body.play_mode === 'loop' ? body.play_mode : existing.play_mode;
+  const playMode =
+    body.play_mode === 'browse' || body.play_mode === 'loop' || body.play_mode === 'static'
+      ? body.play_mode
+      : existing.play_mode;
   const rotation =
     body.rotation === 0 || body.rotation === 90 || body.rotation === 270 ? body.rotation : existing.rotation;
   const fitMode = body.fit_mode === 'cover' || body.fit_mode === 'contain' ? body.fit_mode : existing.fit_mode;

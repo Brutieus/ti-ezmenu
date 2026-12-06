@@ -298,7 +298,7 @@ export function LibraryPage() {
       {showFfmpegGuide && (
         <div className="card" style={{ marginBottom: 22, background: '#F8F9FB' }}>
           <h3 style={{ marginTop: 0, fontSize: '1.05rem', color: 'var(--ink-strong)' }}>
-            Recommended 1080p30 H.264 MP4 Export Settings (Samsung Tizen 2018+)
+            Recommended 1080p30 H.264 MP4 Export Settings (The average TV is 1920×1080 @ 30 fps)
           </h3>
           <pre
             style={{
@@ -408,7 +408,7 @@ export function LibraryPage() {
                       className="btn btn-outline"
                     >
                       <Wand2 size={16} color="var(--gold-bright)" />
-                      {resizing ? 'Resizing...' : 'Auto-Resize to 1920px HD'}
+                      {resizing ? 'Resizing...' : 'Auto-Resize to TV Size'}
                     </button>
                   )}
                   <button
@@ -458,7 +458,11 @@ export function LibraryPage() {
               )}
 
               {precheck?.warnings?.map((w, i) => (
-                <div key={i} className="alert alert-warn" style={{ marginTop: 12, marginBottom: 0 }}>
+                <div
+                  key={`${selectedFile.name}-${selectedFile.size}-${i}`}
+                  className="alert alert-warn alert-flash"
+                  style={{ marginTop: 12, marginBottom: 0 }}
+                >
                   <AlertTriangle size={16} /> {w}
                 </div>
               ))}

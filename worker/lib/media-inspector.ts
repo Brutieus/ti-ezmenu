@@ -357,7 +357,7 @@ export async function inspectR2Asset(bucket: R2Bucket, key: string): Promise<Med
 
     if (dims.width > WARN_IMAGE_DIM || dims.height > WARN_IMAGE_DIM) {
       warnings.push(
-        `Image is ${dims.width}x${dims.height} px (above 1920 px). Samsung TVs display at 1920x1080.`
+        `Image is ${dims.width}×${dims.height} px (above 1920 px). The average TV is 1920×1080.`
       );
     }
 

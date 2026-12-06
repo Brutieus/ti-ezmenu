@@ -345,7 +345,7 @@ tvRuntimeRoutes.get('/manifest', async (c) => {
     .bind(screen.id)
     .all<any>();
 
-  const items = (itemsRes.results ?? []).map((it: any) => ({
+  const allItems = (itemsRes.results ?? []).map((it: any) => ({
     asset_id: it.asset_id,
     name: it.name,
     kind: it.kind,
@@ -357,6 +357,15 @@ tvRuntimeRoutes.get('/manifest', async (c) => {
     version: it.version,
     url: buildAbsoluteMediaUrl(c.env, c.req.url, it.r2_key),
   }));
+
+  // In Static Image mode, only the top image (or top item if none are images) is served to the TV
+  const items =
+    screen.play_mode === 'static'
+      ? (() => {
+          const topImage = allItems.find((it: any) => it.kind === 'image') || allItems[0];
+          return topImage ? [topImage] : [];
+        })()
+      : allItems;
 
   c.header('ETag', etag);
   c.header('Access-Control-Expose-Headers', 'ETag');
@@ -370,7 +379,7 @@ tvRuntimeRoutes.get('/manifest', async (c) => {
       rotation: screen.rotation,
       fit_mode: screen.fit_mode,
       bg_color: screen.bg_color,
-      crossfade: Boolean(screen.crossfade),
+      crossfade: screen.play_mode === 'static' ? false : Boolean(screen.crossfade),
       content_version: screen.content_version,
     },
     poll_interval_seconds: 30,

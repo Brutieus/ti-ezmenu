@@ -120,9 +120,12 @@ export async function precheckMediaFile(file: File): Promise<PrecheckResult> {
       };
     }
 
-    if (width > 1920 || height > 1920) {
+    const isExactStandardTv =
+      (width === 1920 && height === 1080) || (width === 1080 && height === 1920);
+
+    if (!isExactStandardTv) {
       warnings.push(
-        `Image is ${width}×${height} px (larger than 1920×1080 TV resolution). You can auto-resize it to 1920px for faster TV loading.`
+        `Resolution warning: Your image is ${width}×${height} px. The average TV is 1920×1080 (or 1080×1920 vertical). Click "Auto-Resize to TV Size" to resize it before uploading.`
       );
       return {
         valid: true,
@@ -222,15 +225,12 @@ function loadImageElement(file: File): Promise<HTMLImageElement> {
 
 export async function resizeImageTo1920(file: File): Promise<{ file: File; width: number; height: number }> {
   const img = await loadImageElement(file);
-  const maxSide = 1920;
-  let targetW = img.naturalWidth;
-  let targetH = img.naturalHeight;
-
-  if (targetW > maxSide || targetH > maxSide) {
-    const ratio = Math.min(maxSide / targetW, maxSide / targetH);
-    targetW = Math.min(maxSide, Math.max(1, Math.round(targetW * ratio)));
-    targetH = Math.min(maxSide, Math.max(1, Math.round(targetH * ratio)));
-  }
+  const isPortrait = img.naturalHeight > img.naturalWidth;
+  const maxW = isPortrait ? 1080 : 1920;
+  const maxH = isPortrait ? 1920 : 1080;
+  const ratio = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight);
+  const targetW = Math.min(maxW, Math.max(1, Math.round(img.naturalWidth * ratio)));
+  const targetH = Math.min(maxH, Math.max(1, Math.round(img.naturalHeight * ratio)));
 
   const canvas = document.createElement('canvas');
   canvas.width = targetW;

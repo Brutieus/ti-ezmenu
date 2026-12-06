@@ -150,7 +150,8 @@ export function DashboardPage() {
                 <div>
                   <div style={{ fontWeight: 700, fontSize: '1.02rem' }}>{s.name}</div>
                   <div style={{ fontSize: '0.82rem', color: 'var(--cream-muted)', marginTop: 3 }}>
-                    {s.items?.length ?? 0} menu items • {s.play_mode === 'loop' ? 'Loop Mode' : 'Browse Grid'} •{' '}
+                    {s.items?.length ?? 0} menu items •{' '}
+                    {s.play_mode === 'static' ? 'Static Image' : s.play_mode === 'loop' ? 'Loop Mode' : 'Browse Grid'} •{' '}
                     {s.rotation ? `Portrait ${s.rotation}°` : 'Landscape'}
                   </div>
                 </div>

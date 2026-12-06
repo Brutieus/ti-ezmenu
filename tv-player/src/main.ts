@@ -21,6 +21,7 @@ type ViewName =
   | 'check_email'
   | 'claim_screen'
   | 'loop'
+  | 'static'
   | 'browse'
   | 'viewer';
 
@@ -38,7 +39,7 @@ interface ManifestPayload {
   screen: {
     id: string;
     name: string;
-    play_mode: 'loop' | 'browse';
+    play_mode: 'loop' | 'browse' | 'static';
     rotation: number;
     fit_mode: 'contain' | 'cover';
     bg_color: string;
@@ -717,9 +718,31 @@ function renderManifestView(): void {
 
   if (manifest.screen.play_mode === 'browse') {
     showBrowseGrid();
+  } else if (manifest.screen.play_mode === 'static') {
+    startStaticMode();
   } else {
     startLoopMode(0);
   }
+}
+
+function startStaticMode(): void {
+  if (!manifest || manifest.items.length === 0) return;
+  currentView = 'static';
+  isPaused = false;
+  // Always display only the top image (or top item if no images exist), with no auto-advance or crossfade
+  let topIdx = 0;
+  for (let i = 0; i < manifest.items.length; i++) {
+    if (manifest.items[i].kind === 'image') {
+      topIdx = i;
+      break;
+    }
+  }
+  currentSlideIndex = topIdx;
+  stageEl.style.background = manifest.screen.bg_color || '#0d0b09';
+  setTvScreensaver(true);
+
+  appViewEl.innerHTML = '<div id="playback-stage" class="playback-stage"></div>';
+  mountSlide(currentSlideIndex, false);
 }
 
 function showBrowseGrid(): void {
@@ -1090,17 +1113,17 @@ document.addEventListener('keydown', function (e: KeyboardEvent) {
     return;
   }
 
-  if (currentView === 'loop' || currentView === 'viewer') {
+  if (currentView === 'loop' || currentView === 'viewer' || currentView === 'static') {
     if (action === 'ENTER') {
       e.preventDefault();
       showOverlay();
-    } else if (action === 'LEFT') {
+    } else if (action === 'LEFT' && currentView !== 'static') {
       e.preventDefault();
       stepSlide(-1);
-    } else if (action === 'RIGHT') {
+    } else if (action === 'RIGHT' && currentView !== 'static') {
       e.preventDefault();
       stepSlide(1);
-    } else if (action === 'PLAY_PAUSE') {
+    } else if (action === 'PLAY_PAUSE' && currentView !== 'static') {
       e.preventDefault();
       togglePausePlayback();
     } else if (action === 'BACK') {

@@ -143,7 +143,7 @@ export function ScreensPage() {
             TV Screens ({screens.length} / {screenLimit})
           </h1>
           <p style={{ margin: 0, color: 'var(--cream-muted)', fontSize: '0.92rem' }}>
-            Assign menus, set per-image timers, configure Loop vs. Browse mode, 90° portrait rotation, and cross-fade.
+            Assign menus, set play mode (Loop, Static Image, or Browse), configure 90° portrait rotation, and manage TVs.
           </p>
         </div>
 
@@ -257,7 +257,7 @@ export function ScreensPage() {
                   }}
                 >
                   <div>
-                    <label style={{ display: 'block', color: 'var(--cream-muted)', marginBottom: 4 }}>Playback Mode</label>
+                    <label style={{ display: 'block', color: 'var(--cream-muted)', marginBottom: 4 }}>Play Mode</label>
                     <select
                       className="select"
                       style={{ padding: '7px 10px', fontSize: '0.84rem' }}
@@ -265,6 +265,7 @@ export function ScreensPage() {
                       onChange={(e) => handleUpdateSettings(scr.id, { play_mode: e.target.value })}
                     >
                       <option value="loop">Loop Mode (Auto-Play)</option>
+                      <option value="static">Static Image (Single Menu)</option>
                       <option value="browse">Browse Mode (Remote Grid)</option>
                     </select>
                   </div>
@@ -315,15 +316,17 @@ export function ScreensPage() {
                         }}
                       />
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleUpdateSettings(scr.id, { crossfade: !scr.crossfade })}
-                      className={`btn btn-sm ${scr.crossfade ? 'btn-gold' : 'btn-outline'}`}
-                      style={{ height: 34 }}
-                      title="Cross-fade transition between slides"
-                    >
-                      <Sparkles size={13} /> {scr.crossfade ? 'Fade On' : 'Fade Off'}
-                    </button>
+                    {scr.play_mode !== 'static' && (
+                      <button
+                        type="button"
+                        onClick={() => handleUpdateSettings(scr.id, { crossfade: !scr.crossfade })}
+                        className={`btn btn-sm ${scr.crossfade ? 'btn-gold' : 'btn-outline'}`}
+                        style={{ height: 34 }}
+                        title="Cross-fade transition between slides"
+                      >
+                        <Sparkles size={13} /> {scr.crossfade ? 'Fade On' : 'Fade Off'}
+                      </button>
+                    )}
                   </div>
                 </div>
 
@@ -372,7 +375,7 @@ export function ScreensPage() {
                             </div>
                           </div>
 
-                          {it.kind === 'image' && (
+                          {it.kind === 'image' && scr.play_mode !== 'static' && (
                             <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: '0.78rem', color: 'var(--cream-muted)' }}>
                               <input
                                 type="number"
@@ -445,6 +448,12 @@ export function ScreensPage() {
                           </div>
                         </div>
                       ))}
+                    </div>
+                  )}
+
+                  {scr.play_mode === 'static' && (scr.items?.length || 0) > 1 && (
+                    <div style={{ fontSize: '0.78rem', color: '#B45309', marginTop: 8, fontWeight: 600 }}>
+                      Only top menu will be displayed.
                     </div>
                   )}
 
