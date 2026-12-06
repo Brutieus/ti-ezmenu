@@ -1,0 +1,41 @@
+{
+  "name": "ti-ezmenu",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:tv && vite",
+    "dev:worker": "npm run build && wrangler dev --port 8788",
+    "build:tv": "node scripts/build-tv.mjs",
+    "build:web": "vite build",
+    "build:wgt": "npm run build:tv && node scripts/package-wgt.mjs",
+    "build": "npm run build:web && npm run build:tv",
+    "db:migrate:local": "wrangler d1 migrations apply ti-ezmenu-db --local -y",
+    "db:migrate:remote": "wrangler d1 migrations apply ti-ezmenu-db --remote",
+    "scan:secrets": "node scripts/scan-secrets.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "hono": "^4.7.4",
+    "lucide-react": "^0.479.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.3.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "@types/node": "^22.13.10",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "acorn": "^8.14.1",
+    "esbuild": "^0.25.1",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.1",
+    "vitest": "^3.0.8",
+    "wrangler": "^4.4.0"
+  }
+}

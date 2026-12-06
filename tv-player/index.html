@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>TI EZMenu — TV Player</title>
+    <link rel="stylesheet" href="./player.css" />
+    <!-- Samsung Tizen WebAPIs (present on real Samsung TVs; stripped automatically for web /tv build) -->
+    <script type="text/javascript" src="$WEBAPIS/webapis/webapis.js"></script>
+  </head>
+  <body data-api-base="">
+    <div id="viewport-root">
+      <div id="tv-stage">
+        <div id="net-banner" class="net-banner hidden">
+          Offline — Playing cached menus. Will reconnect automatically when network returns.
+        </div>
+        <div id="app-view" class="app-view"></div>
+        <div id="overlay-bar" class="overlay-bar hidden"></div>
+        <div id="exit-modal" class="exit-modal hidden"></div>
+      </div>
+    </div>
+    <script src="./player.js"></script>
+  </body>
+</html>

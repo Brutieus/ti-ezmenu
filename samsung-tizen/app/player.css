@@ -1,0 +1,474 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #f8f9fb;
+  color: #22252a;
+  font-family: 'SamsungOne', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#viewport-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Full-bleed edge-to-edge stage (fills 100% of any browser window AND 1920x1080 Samsung TVs) */
+#tv-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #f8f9fb;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app-view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Portrait 90 / 270 degree rotation wrapper for vertically mounted TVs (resolution-independent!) */
+.rotated-90 {
+  position: absolute;
+  top: 50% !important;
+  left: 50% !important;
+  width: 100vh !important;
+  height: 100vw !important;
+  transform: translate(-50%, -50%) rotate(90deg);
+  transform-origin: center center;
+}
+
+.rotated-270 {
+  position: absolute;
+  top: 50% !important;
+  left: 50% !important;
+  width: 100vh !important;
+  height: 100vw !important;
+  transform: translate(-50%, -50%) rotate(270deg);
+  transform-origin: center center;
+}
+
+/* Network Disconnect Banner */
+.net-banner {
+  position: absolute;
+  top: 2.2vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  background: #fffbeb;
+  border: 2px solid #f59e0b;
+  color: #92400e;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-size: clamp(14px, 1.5vmin, 22px);
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(17, 24, 39, 0.14);
+}
+
+/* Pairing & Auth Shell — Clean Bright White, Charcoal & Golden-Yellow Theme */
+.auth-shell {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background: radial-gradient(circle at 82% 16%, #fff6d6 0%, #ffffff 48%, #f4f6f9 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 3.8vmin, 56px);
+}
+
+.tv-topbar {
+  width: min(1280px, 94vw);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(16px, 2.6vmin, 34px);
+}
+
+.tv-logo-lockup {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  padding-top: 8px;
+}
+
+.tv-logo-ti {
+  font-size: clamp(24px, 3.2vmin, 40px);
+  font-weight: 800;
+  color: #4e5258;
+  letter-spacing: -0.03em;
+}
+
+.tv-logo-ez {
+  font-size: clamp(22px, 3vmin, 38px);
+  font-weight: 700;
+  color: #e5b526;
+  letter-spacing: -0.02em;
+}
+
+.tv-logo-menu {
+  font-family: 'Segoe Script', 'Bradley Hand', 'Snell Roundhand', Georgia, cursive;
+  font-style: italic;
+  font-size: clamp(24px, 3.3vmin, 42px);
+  font-weight: 600;
+  color: #e5b526;
+  position: relative;
+  display: inline-block;
+}
+
+.welcome-grid {
+  width: min(1280px, 94vw);
+  display: grid;
+  grid-template-columns: minmax(290px, 0.95fr) minmax(320px, 1.05fr);
+  gap: clamp(20px, 3.4vmin, 48px);
+  align-items: stretch;
+}
+
+@media (max-width: 820px) {
+  .auth-shell {
+    justify-content: flex-start;
+  }
+  .welcome-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.qr-panel {
+  background: #ffffff;
+  border: 2px solid #f2d16b;
+  border-radius: clamp(18px, 2.2vmin, 28px);
+  padding: clamp(22px, 3.4vmin, 44px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16px 44px rgba(17, 24, 39, 0.08);
+}
+
+.action-panel {
+  background: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: clamp(18px, 2.2vmin, 28px);
+  padding: clamp(22px, 3.4vmin, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 12px 36px rgba(17, 24, 39, 0.06);
+}
+
+.brand-pill {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #fff8e1;
+  border: 1px solid #f3cf55;
+  color: #9a6b00;
+  font-size: clamp(12px, 1.4vmin, 19px);
+  font-weight: 700;
+  margin-bottom: clamp(12px, 1.8vmin, 22px);
+}
+
+.tv-h1 {
+  font-size: clamp(26px, 3.8vmin, 48px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(10px, 1.4vmin, 18px);
+  color: #1c1f23;
+}
+
+.tv-sub {
+  font-size: clamp(14px, 1.75vmin, 22px);
+  color: #4b5563;
+  line-height: 1.5;
+  margin-bottom: clamp(18px, 2.4vmin, 30px);
+}
+
+.qr-box {
+  width: clamp(170px, 23vmin, 270px);
+  height: clamp(170px, 23vmin, 270px);
+  background: #ffffff;
+  padding: clamp(10px, 1.3vmin, 16px);
+  border-radius: 18px;
+  border: 2px solid #eef0f4;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+  margin-bottom: clamp(14px, 2vmin, 24px);
+  display: block;
+}
+
+.qr-box svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pair-code {
+  font-size: clamp(26px, 4.1vmin, 52px);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #1c1f23;
+  background: #fff8e1;
+  border: 2px solid #f3cf55;
+  padding: clamp(8px, 1.1vmin, 14px) clamp(18px, 2.4vmin, 32px);
+  border-radius: 14px;
+  margin-bottom: clamp(10px, 1.4vmin, 16px);
+}
+
+/* Focusable Remote Controls */
+.tv-btn {
+  display: block;
+  width: 100%;
+  padding: clamp(13px, 1.8vmin, 22px) clamp(18px, 2.4vmin, 28px);
+  margin-bottom: clamp(10px, 1.3vmin, 16px);
+  border-radius: 12px;
+  border: 2px solid #d5d9e0;
+  background: #ffffff;
+  color: #22252a;
+  font-size: clamp(15px, 1.9vmin, 24px);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tv-btn:last-child {
+  margin-bottom: 0;
+}
+
+.tv-btn-primary {
+  background: #f7c325;
+  border-color: #f7c325;
+  color: #1c1f23;
+}
+
+.tv-focusable:focus,
+.tv-focused {
+  outline: none !important;
+  border-color: #22252a !important;
+  box-shadow: 0 0 0 4px rgba(247, 195, 37, 0.65), 0 10px 24px rgba(17, 24, 39, 0.14) !important;
+  transform: translateY(-1px) scale(1.01);
+}
+
+.tv-btn:not(.tv-btn-primary).tv-focused,
+.tv-btn:not(.tv-btn-primary):focus {
+  background: #fffdf5 !important;
+}
+
+/* Native TV Form Inputs (Samsung IME compatible) */
+.form-card {
+  width: min(760px, 94vw);
+  background: #ffffff;
+  border: 2px solid #f2d16b;
+  border-radius: clamp(18px, 2.2vmin, 28px);
+  padding: clamp(24px, 3.6vmin, 48px);
+  box-shadow: 0 16px 44px rgba(17, 24, 39, 0.08);
+}
+
+.tv-label {
+  display: block;
+  font-size: clamp(14px, 1.65vmin, 20px);
+  color: #374151;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.tv-input {
+  width: 100%;
+  padding: clamp(12px, 1.6vmin, 20px) clamp(14px, 2vmin, 22px);
+  margin-bottom: clamp(14px, 1.9vmin, 22px);
+  border-radius: 12px;
+  border: 2px solid #d5d9e0;
+  background: #ffffff;
+  color: #17191c;
+  font-size: clamp(16px, 2vmin, 26px);
+}
+
+.tv-error {
+  background: #fef2f2;
+  border: 1.5px solid #fecaca;
+  color: #b91c1c;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: clamp(14px, 1.65vmin, 20px);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+/* Playback Stage & Crossfade Slides */
+.playback-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.slide-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+}
+
+.slide-layer.crossfade {
+  transition: opacity 0.65s ease-in-out;
+}
+
+.slide-layer.fade-out {
+  opacity: 0;
+}
+
+.slide-media-contain {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.slide-media-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Browse Grid Mode — Clean White & Golden-Yellow Theme */
+.browse-shell {
+  width: 100%;
+  height: 100%;
+  padding: clamp(24px, 4vmin, 56px);
+  background: #f8f9fb;
+  overflow-y: auto;
+}
+
+.browse-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(20px, 3vmin, 36px);
+}
+
+.browse-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: clamp(16px, 2.4vmin, 28px);
+}
+
+.browse-tile {
+  background: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+}
+
+.browse-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #14171c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.browse-thumb img,
+.browse-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.browse-caption {
+  padding: 14px 18px;
+  font-size: clamp(16px, 1.8vmin, 22px);
+  font-weight: 700;
+  color: #1c1f23;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* OK/Enter Overlay Control Bar (Auto-hides after 5s) */
+.overlay-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 4vh;
+  transform: translateX(-50%);
+  z-index: 85;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid #f2d16b;
+  border-radius: 18px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 94vw;
+  box-shadow: 0 20px 50px rgba(17, 24, 39, 0.35);
+}
+
+.overlay-btn {
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: 2px solid #d5d9e0;
+  background: #ffffff;
+  color: #1c1f23;
+  font-size: clamp(14px, 1.65vmin, 20px);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Exit Confirmation Modal (Samsung Return-Key Policy) */
+.exit-modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 95;
+  background: rgba(17, 24, 39, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.exit-card {
+  width: min(620px, 92vw);
+  background: #ffffff;
+  border: 2px solid #f2d16b;
+  border-radius: 24px;
+  padding: clamp(24px, 4vmin, 44px);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(17, 24, 39, 0.3);
+}

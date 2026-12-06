@@ -1,0 +1,27 @@
+# Copy this file to .dev.vars for local Wrangler development.
+# NEVER commit .dev.vars or real secrets to git.
+
+APP_ORIGIN=http://localhost:8788
+MEDIA_PUBLIC_BASE=/media
+DEV_AUTH_MODE=true
+
+# Cloudflare Turnstile (leave unset in local dev when DEV_AUTH_MODE=true)
+TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET=
+TURNSTILE_HOSTNAMES=localhost,127.0.0.1
+
+# Resend transactional email (leave unset in local dev to inspect links in Dev Outbox)
+RESEND_API_KEY=
+EMAIL_FROM=TI EZMenu <noreply@tiezmenu.com>
+
+# Google OAuth 2.0 (leave unset in local dev to use local OAuth simulator, or set real credentials)
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+# X (Twitter) OAuth 2.0 PKCE (leave unset in local dev to use local OAuth simulator, or set real credentials)
+X_CLIENT_ID=
+X_CLIENT_SECRET=
+
+# WebAuthn / Passkey Relying Party settings
+RP_ID=localhost
+RP_NAME=TI EZMenu
