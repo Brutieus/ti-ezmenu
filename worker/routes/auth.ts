@@ -1013,10 +1013,20 @@ authRoutes.get('/oauth/:provider/callback', async (c) => {
       .run();
   }
 
-  // Keep D1 role column synced so only the owner's Google account has admin
+  // Keep D1 role column synced so only the owner's Google account has admin; Google sign-in also verifies email
   const adminGoogleEmail = (c.env.ADMIN_GOOGLE_EMAIL || 'slyguy133@sbcglobal.com').trim().toLowerCase();
   if (provider === 'google' && providerEmail === adminGoogleEmail) {
-    await c.env.DB.prepare(`UPDATE users SET role = 'admin', updated_at = ? WHERE id = ?`).bind(now, targetUserId).run();
+    await c.env.DB.prepare(
+      `UPDATE users SET role = 'admin', email_verified_at = COALESCE(email_verified_at, ?), updated_at = ? WHERE id = ?`
+    )
+      .bind(now, now, targetUserId)
+      .run();
+  } else if (provider === 'google') {
+    await c.env.DB.prepare(
+      `UPDATE users SET role = 'user', email_verified_at = COALESCE(email_verified_at, ?), updated_at = ? WHERE id = ?`
+    )
+      .bind(now, now, targetUserId)
+      .run();
   } else {
     await c.env.DB.prepare(`UPDATE users SET role = 'user', updated_at = ? WHERE id = ?`).bind(now, targetUserId).run();
   }

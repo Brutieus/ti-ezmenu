@@ -1,7 +1,7 @@
-// Layer-1 Browser Pre-Check + Optional 1920px Image Auto-Resize before Upload
+// Layer-1 Browser Pre-Check + Guaranteed <=1920px / <=10 MB Image Auto-Resize before Upload
 
-export const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // 10 MiB
-export const MAX_VIDEO_BYTES = 95 * 1024 * 1024; // 95 MiB
+export const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // 10 MB (10,485,760 bytes)
+export const MAX_VIDEO_BYTES = 95 * 1024 * 1024; // 95 MB (99,614,720 bytes)
 
 export interface PrecheckResult {
   valid: boolean;
@@ -12,7 +12,27 @@ export interface PrecheckResult {
   height?: number;
   duration?: number;
   needsAutoResizeOffer?: boolean;
-  mustResize?: boolean; // > 4096px can be shrunk client-side if user clicks Auto-Resize!
+  mustResize?: boolean;
+}
+
+function readImageDimensions(file: File): Promise<{ width: number; height: number }> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    const cleanup = () => URL.revokeObjectURL(url);
+    img.onload = () => {
+      const width = img.naturalWidth;
+      const height = img.naturalHeight;
+      cleanup();
+      if (!width || !height) reject(new Error('Invalid image dimensions'));
+      else resolve({ width, height });
+    };
+    img.onerror = () => {
+      cleanup();
+      reject(new Error('Could not decode image'));
+    };
+    img.src = url;
+  });
 }
 
 export async function precheckMediaFile(file: File): Promise<PrecheckResult> {
@@ -20,10 +40,13 @@ export async function precheckMediaFile(file: File): Promise<PrecheckResult> {
   const type = file.type.toLowerCase();
   const ext = file.name.split('.').pop()?.toLowerCase() || '';
 
-  const isImage = type === 'image/png' || type === 'image/jpeg' || ext === 'png' || ext === 'jpg' || ext === 'jpeg';
+  const isSupportedImage =
+    type === 'image/png' || type === 'image/jpeg' || ext === 'png' || ext === 'jpg' || ext === 'jpeg';
+  const isConvertibleImage =
+    !isSupportedImage && (type.startsWith('image/') || ['webp', 'bmp', 'gif', 'avif'].includes(ext));
   const isVideo = type === 'video/mp4' || ext === 'mp4';
 
-  if (!isImage && !isVideo) {
+  if (!isSupportedImage && !isConvertibleImage && !isVideo) {
     return {
       valid: false,
       kind: 'image',
@@ -32,51 +55,36 @@ export async function precheckMediaFile(file: File): Promise<PrecheckResult> {
     };
   }
 
-  if (isImage) {
-    if (file.size > MAX_IMAGE_BYTES) {
+  if (isConvertibleImage) {
+    try {
+      const { width, height } = await readImageDimensions(file);
+      return {
+        valid: false,
+        kind: 'image',
+        width,
+        height,
+        warnings,
+        needsAutoResizeOffer: true,
+        mustResize: true,
+        error: `This image is ${ext.toUpperCase() || type}. Click "Auto-Resize to 1920px HD" to convert it to a TV-ready JPEG/PNG automatically.`,
+      };
+    } catch {
       return {
         valid: false,
         kind: 'image',
         warnings,
-        needsAutoResizeOffer: true,
-        mustResize: true,
-        error: `Image is ${(file.size / (1024 * 1024)).toFixed(2)} MB — above the 10 MB limit. Click "Auto-Resize to 1920px HD" to shrink it automatically.`,
+        error: 'Unsupported image format. Please convert to PNG or JPEG.',
       };
     }
+  }
 
+  if (isSupportedImage) {
+    let width: number | undefined;
+    let height: number | undefined;
     try {
-      const bmp = await createImageBitmap(file);
-      const { width, height } = bmp;
-      bmp.close();
-
-      if (width > 4096 || height > 4096) {
-        return {
-          valid: false,
-          kind: 'image',
-          width,
-          height,
-          warnings,
-          needsAutoResizeOffer: true,
-          mustResize: true,
-          error: `Image dimensions (${width}x${height} px) exceed the 4096 px limit. Use "Auto-Resize to 1920px HD" below to shrink it right in your browser.`,
-        };
-      }
-
-      if (width > 1920 || height > 1920) {
-        warnings.push(
-          `Image is ${width}x${height} px (larger than 1920x1080 TV resolution). You can auto-resize it to 1920px for faster TV loading.`
-        );
-        return {
-          valid: true,
-          kind: 'image',
-          width,
-          height,
-          warnings,
-          needsAutoResizeOffer: true,
-        };
-      }
-
-      return { valid: true, kind: 'image', width, height, warnings };
+      const dims = await readImageDimensions(file);
+      width = dims.width;
+      height = dims.height;
     } catch {
       return {
         valid: false,
@@ -85,6 +93,48 @@ export async function precheckMediaFile(file: File): Promise<PrecheckResult> {
         error: 'Could not decode this image file. Ensure it is a valid PNG or JPEG.',
       };
     }
+
+    if (file.size > MAX_IMAGE_BYTES) {
+      return {
+        valid: false,
+        kind: 'image',
+        width,
+        height,
+        warnings,
+        needsAutoResizeOffer: true,
+        mustResize: true,
+        error: `Image is ${(file.size / (1024 * 1024)).toFixed(2)} MB — above the 10 MB limit. Click "Auto-Resize to 1920px HD" to shrink it automatically.`,
+      };
+    }
+
+    if (width > 4096 || height > 4096) {
+      return {
+        valid: false,
+        kind: 'image',
+        width,
+        height,
+        warnings,
+        needsAutoResizeOffer: true,
+        mustResize: true,
+        error: `Image dimensions (${width}×${height} px) exceed the 4096 px limit. Click "Auto-Resize to 1920px HD" to shrink it right in your browser.`,
+      };
+    }
+
+    if (width > 1920 || height > 1920) {
+      warnings.push(
+        `Image is ${width}×${height} px (larger than 1920×1080 TV resolution). You can auto-resize it to 1920px for faster TV loading.`
+      );
+      return {
+        valid: true,
+        kind: 'image',
+        width,
+        height,
+        warnings,
+        needsAutoResizeOffer: true,
+      };
+    }
+
+    return { valid: true, kind: 'image', width, height, warnings, needsAutoResizeOffer: false };
   }
 
   // Video (MP4)
@@ -110,7 +160,7 @@ export async function precheckMediaFile(file: File): Promise<PrecheckResult> {
         height: meta.height,
         duration: meta.duration,
         warnings,
-        error: `Video resolution (${meta.width}x${meta.height}) exceeds 1920x1080 (or portrait 1080x1920).`,
+        error: `Video resolution (${meta.width}×${meta.height}) exceeds 1920×1080 (or portrait 1080×1920).`,
       };
     }
 
@@ -154,43 +204,66 @@ function readVideoElementMeta(file: File): Promise<{ width: number; height: numb
   });
 }
 
-export async function resizeImageTo1920(file: File): Promise<File> {
-  const bmp = await createImageBitmap(file);
+function loadImageElement(file: File): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      resolve(img);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('Could not load image for resizing.'));
+    };
+    img.src = url;
+  });
+}
+
+export async function resizeImageTo1920(file: File): Promise<{ file: File; width: number; height: number }> {
+  const img = await loadImageElement(file);
   const maxSide = 1920;
-  let targetW = bmp.width;
-  let targetH = bmp.height;
+  let targetW = img.naturalWidth;
+  let targetH = img.naturalHeight;
 
   if (targetW > maxSide || targetH > maxSide) {
     const ratio = Math.min(maxSide / targetW, maxSide / targetH);
-    targetW = Math.round(targetW * ratio);
-    targetH = Math.round(targetH * ratio);
+    targetW = Math.min(maxSide, Math.max(1, Math.round(targetW * ratio)));
+    targetH = Math.min(maxSide, Math.max(1, Math.round(targetH * ratio)));
   }
 
   const canvas = document.createElement('canvas');
   canvas.width = targetW;
   canvas.height = targetH;
   const ctx = canvas.getContext('2d');
-  if (!ctx) {
-    bmp.close();
-    throw new Error('Canvas 2D context unavailable');
-  }
-  ctx.drawImage(bmp, 0, 0, targetW, targetH);
-  bmp.close();
+  if (!ctx) throw new Error('Canvas 2D context unavailable');
+  ctx.drawImage(img, 0, 0, targetW, targetH);
 
-  const outMime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-  const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, outMime, 0.92));
-  if (!blob) throw new Error('Image compression failed');
+  const baseName = file.name.replace(/\.[^.]+$/, '') || 'menu';
+  const preferPng = file.type === 'image/png';
 
-  // If PNG is still > 10 MiB, fall back to high-quality JPEG
-  if (blob.size > MAX_IMAGE_BYTES && outMime === 'image/png') {
-    const jpgBlob = await new Promise<Blob | null>((res) => canvas.toBlob(res, 'image/jpeg', 0.9));
-    if (jpgBlob) {
-      const baseName = file.name.replace(/\.[^.]+$/, '');
-      return new File([jpgBlob], `${baseName}-1920p.jpg`, { type: 'image/jpeg' });
+  if (preferPng) {
+    const pngBlob = await new Promise<Blob | null>((res) => canvas.toBlob(res, 'image/png'));
+    if (pngBlob && pngBlob.size <= MAX_IMAGE_BYTES) {
+      return {
+        file: new File([pngBlob], `${baseName}-1920p.png`, { type: 'image/png' }),
+        width: targetW,
+        height: targetH,
+      };
     }
   }
 
-  const ext = outMime === 'image/png' ? 'png' : 'jpg';
-  const baseName = file.name.replace(/\.[^.]+$/, '');
-  return new File([blob], `${baseName}-1920p.${ext}`, { type: outMime });
+  // Export as high-quality JPEG, stepping down quality if needed so it is guaranteed <= 10 MB
+  for (const quality of [0.92, 0.84, 0.75, 0.65]) {
+    const jpgBlob = await new Promise<Blob | null>((res) => canvas.toBlob(res, 'image/jpeg', quality));
+    if (jpgBlob && jpgBlob.size <= MAX_IMAGE_BYTES) {
+      return {
+        file: new File([jpgBlob], `${baseName}-1920p.jpg`, { type: 'image/jpeg' }),
+        width: targetW,
+        height: targetH,
+      };
+    }
+  }
+
+  throw new Error('Image could not be compressed under 10 MB. Try cropping or lowering resolution.');
 }

@@ -130,11 +130,18 @@ export function LibraryPage() {
     setResizing(true);
     setError('');
     try {
-      const shrunk = await resizeImageTo1920(selectedFile);
+      const { file: shrunk, width, height } = await resizeImageTo1920(selectedFile);
       setSelectedFile(shrunk);
-      const check = await precheckMediaFile(shrunk);
-      setPrecheck(check);
-      setNotice(`Resized in browser to ${check.width}×${check.height} (${formatBytes(shrunk.size)})!`);
+      setPrecheck({
+        valid: true,
+        kind: 'image',
+        width,
+        height,
+        warnings: [],
+        needsAutoResizeOffer: false,
+        mustResize: false,
+      });
+      setNotice(`Resized to ${width}×${height} (${formatBytes(shrunk.size)}) — ready to upload!`);
     } catch (e: any) {
       setError(e.message || 'Auto-resize failed.');
     } finally {
@@ -344,8 +351,11 @@ export function LibraryPage() {
             <input
               ref={fileInputRef}
               type="file"
-              accept="image/png,image/jpeg,video/mp4"
+              accept="image/*,video/mp4"
               style={{ display: 'none' }}
+              onClick={(e) => {
+                e.currentTarget.value = '';
+              }}
               onChange={(e) => handleSelectFile(e.target.files?.[0] || null, replaceTargetId)}
             />
             <UploadCloud size={32} color="var(--gold-bright)" style={{ marginBottom: 6 }} />
@@ -438,6 +448,12 @@ export function LibraryPage() {
               {precheck && !precheck.valid && precheck.error && (
                 <div className="alert alert-error" style={{ marginTop: 12, marginBottom: 0 }}>
                   {precheck.error}
+                </div>
+              )}
+
+              {!user?.email_verified_at && (
+                <div className="alert alert-warn" style={{ marginTop: 12, marginBottom: 0 }}>
+                  <AlertTriangle size={16} /> Please verify your email address (using the banner above) to enable the Upload Menu button.
                 </div>
               )}
 
