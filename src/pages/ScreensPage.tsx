@@ -375,7 +375,7 @@ export function ScreensPage() {
                             </div>
                           </div>
 
-                          {it.kind === 'image' && scr.play_mode !== 'static' && (
+                          {it.kind === 'image' && scr.play_mode === 'loop' && (
                             <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: '0.78rem', color: 'var(--cream-muted)' }}>
                               <input
                                 type="number"

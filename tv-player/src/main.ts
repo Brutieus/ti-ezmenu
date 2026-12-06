@@ -654,11 +654,29 @@ function fetchManifestAndRender(initialBoot: boolean): void {
     })
     .then(function (data: ManifestPayload | null) {
       if (!data) return;
+      const prevView = currentView;
+      const prevAssetId =
+        manifest && manifest.items[currentSlideIndex] ? manifest.items[currentSlideIndex].asset_id : null;
       manifest = data;
       try {
         localStorage.setItem(STORAGE_MANIFEST_KEY, JSON.stringify(data));
       } catch {
         // ignore
+      }
+      // If user is already viewing a fullscreen menu in Browse mode, keep them on that menu instead of kicking back to the grid
+      if (prevView === 'viewer' && data.screen.play_mode === 'browse' && data.items.length > 0) {
+        let keepIdx = 0;
+        if (prevAssetId) {
+          for (let i = 0; i < data.items.length; i++) {
+            if (data.items[i].asset_id === prevAssetId) {
+              keepIdx = i;
+              break;
+            }
+          }
+        }
+        applyRotationClass();
+        openFullscreenViewer(keepIdx);
+        return;
       }
       currentSlideIndex = 0;
       renderManifestView();
@@ -809,6 +827,10 @@ function showBrowseGrid(): void {
 
 function openFullscreenViewer(index: number): void {
   if (!manifest || manifest.items.length === 0) return;
+  if (slideTimer) {
+    window.clearTimeout(slideTimer);
+    slideTimer = null;
+  }
   currentView = 'viewer';
   isPaused = false;
   currentSlideIndex = ((index % manifest.items.length) + manifest.items.length) % manifest.items.length;
@@ -849,9 +871,12 @@ function mountSlide(index: number, autoAdvance: boolean): void {
   layer.className = 'slide-layer' + (useFade ? ' crossfade fade-out' : '');
   layer.style.background = manifest.screen.bg_color || '#0d0b09';
 
+  const shouldAutoAdvance =
+    autoAdvance && currentView === 'loop' && manifest.screen.play_mode === 'loop' && !isPaused;
+
   const advanceNext = function () {
     if (!manifest || manifest.items.length === 0) return;
-    if (isPaused) return;
+    if (isPaused || currentView !== 'loop' || manifest.screen.play_mode !== 'loop') return;
     currentSlideIndex = (index + 1) % manifest.items.length;
     mountSlide(currentSlideIndex, true);
   };
@@ -867,14 +892,14 @@ function mountSlide(index: number, autoAdvance: boolean): void {
         });
       }
       cleanupOldLayers(prevLayers, useFade ? 700 : 0);
-      if (autoAdvance && !isPaused) {
+      if (shouldAutoAdvance) {
         const durMs = Math.max(3, item.duration_seconds || 10) * 1000;
         slideTimer = window.setTimeout(advanceNext, durMs);
       }
     };
     img.onerror = function () {
       cleanupOldLayers(prevLayers, 0);
-      if (manifest && manifest.items.length > 1) {
+      if (shouldAutoAdvance && manifest && manifest.items.length > 1) {
         slideTimer = window.setTimeout(advanceNext, 500);
       }
     };
@@ -886,7 +911,7 @@ function mountSlide(index: number, autoAdvance: boolean): void {
     video.playsInline = true;
     video.autoplay = true;
     video.preload = 'auto';
-    video.loop = !autoAdvance || manifest.items.length === 1;
+    video.loop = !shouldAutoAdvance || manifest.items.length === 1;
     activeVideoEl = video;
 
     video.onloadeddata = function () {
@@ -905,13 +930,13 @@ function mountSlide(index: number, autoAdvance: boolean): void {
       }
     };
     video.onended = function () {
-      if (autoAdvance && !isPaused && manifest && manifest.items.length > 1) {
+      if (shouldAutoAdvance && manifest && manifest.items.length > 1) {
         advanceNext();
       }
     };
     video.onerror = function () {
       cleanupOldLayers(prevLayers, 0);
-      if (manifest && manifest.items.length > 1) {
+      if (shouldAutoAdvance && manifest && manifest.items.length > 1) {
         slideTimer = window.setTimeout(advanceNext, 500);
       }
     };
@@ -1173,7 +1198,7 @@ document.addEventListener('keydown', function (e: KeyboardEvent) {
 document.addEventListener('visibilitychange', function () {
   if (document.hidden) {
     setTvScreensaver(false);
-  } else if ((currentView === 'loop' || currentView === 'viewer') && !isPaused) {
+  } else if ((currentView === 'loop' || currentView === 'viewer' || currentView === 'static') && !isPaused) {
     setTvScreensaver(true);
     fetchManifestAndRender(false);
   }
