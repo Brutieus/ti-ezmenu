@@ -247,7 +247,7 @@ function showWelcomeScreen(): void {
 
   appViewEl.innerHTML =
     '<div class="auth-shell">' +
-    renderBrandTopbarHtml('Samsung Smart TV & Web Player') +
+    renderBrandTopbarHtml('Smart TV & Web Player') +
     '  <div class="welcome-grid">' +
     '    <div class="qr-panel">' +
     '      <span class="brand-pill">Scan QR Code with Phone</span>' +
