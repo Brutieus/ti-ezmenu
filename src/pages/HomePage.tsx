@@ -163,25 +163,6 @@ export function HomePage() {
 
         {/* Fluid Staggered 3-TV Display Collage (Scales identically on Desktop & Phone!) */}
         <div className="tv-collage" aria-label="Three staggered digital menu TV displays synced over the cloud">
-          {/* Top-Right Cloud + Wi-Fi Waves */}
-          <svg
-            viewBox="0 0 92 78"
-            fill="none"
-            aria-hidden="true"
-            style={{ position: 'absolute', top: '6%', right: '11%', width: '16%', zIndex: 1 }}
-          >
-            <path
-              d="M52 29h23a9.5 9.5 0 0 0 .8-18.96A13 13 0 0 0 51 7a10.5 10.5 0 0 0-9.8 6.8A8 8 0 0 0 43 29h9Z"
-              stroke="#686E77"
-              strokeWidth="2.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path d="M12 48c12-10 29-10 41 0" stroke="#5A6069" strokeWidth="3.8" strokeLinecap="round" />
-            <path d="M18 57c8.5-7 20.5-7 29 0" stroke="#5A6069" strokeWidth="3.8" strokeLinecap="round" />
-            <path d="M24 66c5-4 12-4 17 0" stroke="#5A6069" strokeWidth="3.8" strokeLinecap="round" />
-          </svg>
-
           {/* Center-Left Wi-Fi + Bidirectional Sync Arrows (in gap between TV 1 & TV 3) */}
           <svg
             viewBox="0 0 92 56"
@@ -194,29 +175,6 @@ export function HomePage() {
             <circle cx="19" cy="37" r="2.4" fill="#686E77" />
             <path
               d="M49 36V19a8.5 8.5 0 0 1 15-5.2M44.5 23.5L49 19l4.5 4.5M67 19v17a8.5 8.5 0 0 1-15 5.2M71.5 31.5L67 36l-4.5-4.5"
-              stroke="#686E77"
-              strokeWidth="2.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-
-          {/* Bottom-Right Cloud + Curved Sync Arrow (below TV 2, right of TV 3) */}
-          <svg
-            viewBox="0 0 82 68"
-            fill="none"
-            aria-hidden="true"
-            style={{ position: 'absolute', bottom: '8%', right: '11%', width: '14%', zIndex: 5 }}
-          >
-            <path
-              d="M32 30h27a8.5 8.5 0 0 0 .7-16.96A11.5 11.5 0 0 0 36 10a9.5 9.5 0 0 0-9 6.5A7.5 7.5 0 0 0 32 30Z"
-              stroke="#686E77"
-              strokeWidth="2.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M46 39c-3 9.5-12.5 14.5-24 13.5m0 0 5.5-4.6M22 52.5l5.8 4.4"
               stroke="#686E77"
               strokeWidth="2.7"
               strokeLinecap="round"
