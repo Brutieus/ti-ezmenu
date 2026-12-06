@@ -18,6 +18,7 @@ export interface Bindings {
   X_CLIENT_SECRET?: string;
   RP_ID?: string;
   RP_NAME?: string;
+  ADMIN_GOOGLE_EMAIL?: string;
 }
 
 export interface AuthUser {

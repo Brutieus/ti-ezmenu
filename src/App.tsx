@@ -26,6 +26,20 @@ function RequireAuth({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
+function RequireAdmin({ children }: { children: React.ReactNode }) {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return (
+      <div className="container" style={{ textAlign: 'center', padding: 60, color: 'var(--cream-muted)' }}>
+        Loading TI EZMenu...
+      </div>
+    );
+  }
+  if (!user) return <Navigate to="/login" replace />;
+  if (user.role !== 'admin') return <Navigate to="/app" replace />;
+  return <>{children}</>;
+}
+
 export function App() {
   return (
     <AuthProvider>
@@ -80,9 +94,9 @@ export function App() {
             <Route
               path="/admin/*"
               element={
-                <RequireAuth>
+                <RequireAdmin>
                   <AdminPage />
-                </RequireAuth>
+                </RequireAdmin>
               }
             />
             <Route path="*" element={<Navigate to="/" replace />} />

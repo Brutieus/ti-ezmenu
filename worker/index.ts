@@ -55,19 +55,27 @@ app.use('/api/*', async (c, next) => {
   const rawToken = getCookie(c, 'tiezmenu_session');
   if (rawToken) {
     const tokenHash = await sha256Hex(rawToken);
+    const adminGoogleEmail = (c.env.ADMIN_GOOGLE_EMAIL || 'slyguy133@sbcglobal.com').trim().toLowerCase();
     const row = await c.env.DB.prepare(
-      `SELECT s.expires_at,
+      `SELECT s.expires_at, s.auth_method,
               u.id, u.email, u.email_verified_at, u.password_hash IS NOT NULL as has_password,
               u.full_name, u.phone, u.role, u.status, u.screen_limit,
-              u.storage_quota_bytes, u.storage_used_bytes, u.file_limit, u.created_at
+              u.storage_quota_bytes, u.storage_used_bytes, u.file_limit, u.created_at,
+              EXISTS (
+                SELECT 1 FROM auth_identities ai
+                WHERE ai.user_id = u.id
+                  AND ai.provider = 'google'
+                  AND LOWER(ai.provider_email) = ?
+              ) as has_admin_google
        FROM sessions s
        JOIN users u ON u.id = s.user_id
        WHERE s.token_hash = ?`
     )
-      .bind(tokenHash)
+      .bind(adminGoogleEmail, tokenHash)
       .first<any>();
 
     if (row && new Date(row.expires_at).getTime() > Date.now() && row.status === 'active') {
+      const isOwnerGoogleAdmin = row.auth_method === 'google' && Boolean(row.has_admin_google);
       const authUser: AuthUser = {
         id: row.id,
         email: row.email,
@@ -75,7 +83,7 @@ app.use('/api/*', async (c, next) => {
         has_password: Boolean(row.has_password),
         full_name: row.full_name || '',
         phone: row.phone || '',
-        role: row.role,
+        role: isOwnerGoogleAdmin ? 'admin' : 'user',
         status: row.status,
         screen_limit: row.screen_limit,
         storage_quota_bytes: row.storage_quota_bytes,

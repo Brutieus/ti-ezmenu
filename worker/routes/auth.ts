@@ -207,15 +207,12 @@ authRoutes.post('/signup', async (c) => {
   if (!existing) {
     userId = crypto.randomUUID();
     const pwHash = await hashPassword(password);
-    // First account in local dev gets convenience admin if none exists? Keep strict role='user'; admin seeded explicitly or first admin flag.
-    const countRow = await c.env.DB.prepare('SELECT COUNT(*) as cnt FROM users').first<{ cnt: number }>();
-    const role = (countRow?.cnt ?? 0) === 0 ? 'admin' : 'user';
 
     await c.env.DB.prepare(
       `INSERT INTO users (id, email, password_hash, full_name, phone, role)
-       VALUES (?, ?, ?, ?, ?, ?)`
+       VALUES (?, ?, ?, ?, ?, 'user')`
     )
-      .bind(userId, email, pwHash, (body.full_name || '').trim(), (body.phone || '').trim(), role)
+      .bind(userId, email, pwHash, (body.full_name || '').trim(), (body.phone || '').trim())
       .run();
 
     await createAndSendEmailToken(c.env, c.req.url, userId, email, 'verify_email', 60 * 24);
@@ -997,8 +994,8 @@ authRoutes.get('/oauth/:provider/callback', async (c) => {
         .run();
     } else {
       targetUserId = crypto.randomUUID();
-      const countRow = await c.env.DB.prepare('SELECT COUNT(*) as cnt FROM users').first<{ cnt: number }>();
-      const role = (countRow?.cnt ?? 0) === 0 ? 'admin' : 'user';
+      const adminGoogleEmail = (c.env.ADMIN_GOOGLE_EMAIL || 'slyguy133@sbcglobal.com').trim().toLowerCase();
+      const role = provider === 'google' && providerEmail === adminGoogleEmail ? 'admin' : 'user';
       await c.env.DB.prepare(
         `INSERT INTO users (id, email, email_verified_at, password_hash, full_name, role)
          VALUES (?, ?, ?, NULL, ?, ?)`
@@ -1010,10 +1007,18 @@ authRoutes.get('/oauth/:provider/callback', async (c) => {
     await c.env.DB.prepare(
       `INSERT INTO auth_identities (id, user_id, provider, provider_user_id, provider_email, provider_handle)
        VALUES (?, ?, ?, ?, ?, ?)
-       ON CONFLICT(user_id, provider) DO UPDATE SET provider_user_id = excluded.provider_user_id`
+       ON CONFLICT(user_id, provider) DO UPDATE SET provider_user_id = excluded.provider_user_id, provider_email = excluded.provider_email`
     )
       .bind(crypto.randomUUID(), targetUserId, provider, providerUserId, providerEmail, providerHandle)
       .run();
+  }
+
+  // Keep D1 role column synced so only the owner's Google account has admin
+  const adminGoogleEmail = (c.env.ADMIN_GOOGLE_EMAIL || 'slyguy133@sbcglobal.com').trim().toLowerCase();
+  if (provider === 'google' && providerEmail === adminGoogleEmail) {
+    await c.env.DB.prepare(`UPDATE users SET role = 'admin', updated_at = ? WHERE id = ?`).bind(now, targetUserId).run();
+  } else {
+    await c.env.DB.prepare(`UPDATE users SET role = 'user', updated_at = ? WHERE id = ?`).bind(now, targetUserId).run();
   }
 
   const userStatus = await c.env.DB.prepare('SELECT status FROM users WHERE id = ?')
