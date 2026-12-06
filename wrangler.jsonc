@@ -24,7 +24,7 @@
     {
       "binding": "DB",
       "database_name": "ti-ezmenu-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "651662c8-ba3c-42ec-9a77-ba003a608b09",
       "migrations_dir": "migrations"
     }
   ],
