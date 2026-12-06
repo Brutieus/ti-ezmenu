@@ -133,18 +133,28 @@ function renderTransparentLogoRgba(width, height) {
   return encodePng(width, height, buf, true);
 }
 
-// 1. Generate & validate Samsung Seller Office required images
-const icon512 = renderBrandedRgb(512, 423);
-if (icon512.length >= 300 * 1024) throw new Error('icon.png exceeds 300 KB limit');
-fs.writeFileSync(path.join(TIZEN_DIR, 'icon.png'), icon512);
-fs.writeFileSync(path.join(SELLER_DIR, 'icon-512x423.png'), icon512);
-
-const logo1080 = renderTransparentLogoRgba(1920, 1080);
-fs.writeFileSync(path.join(SELLER_DIR, 'logo-1920x1080.png'), logo1080);
-
-const bg1080 = renderBrandedRgb(1920, 1080);
-if (bg1080.length >= 300 * 1024) throw new Error('icon-bg-1920x1080.png exceeds 300 KB limit');
-fs.writeFileSync(path.join(SELLER_DIR, 'icon-bg-1920x1080.png'), bg1080);
+// 1. Seller Office images. Real brand artwork lives in samsung-tizen/icon.png and samsung-tizen/seller-assets/
+//    (rendered from the TI EZMenu mark; see tiezmenu-plan/submission). Placeholders are generated ONLY when a
+//    file is missing, so a build never overwrites the brand icons.
+function writeIfMissing(file, makeBuffer) {
+  if (fs.existsSync(file)) return false;
+  fs.writeFileSync(file, makeBuffer());
+  return true;
+}
+function assertUnder300k(file) {
+  const size = fs.statSync(file).size;
+  if (size >= 300 * 1024) throw new Error(`${path.relative(ROOT, file)} exceeds the 300 KB Seller Office limit`);
+}
+const placeholders = [];
+if (writeIfMissing(path.join(TIZEN_DIR, 'icon.png'), () => renderBrandedRgb(512, 423))) placeholders.push('icon.png');
+if (writeIfMissing(path.join(SELLER_DIR, 'icon-512x423.png'), () => renderBrandedRgb(512, 423))) placeholders.push('icon-512x423.png');
+if (writeIfMissing(path.join(SELLER_DIR, 'logo-1920x1080.png'), () => renderTransparentLogoRgba(1920, 1080))) placeholders.push('logo-1920x1080.png');
+if (!fs.existsSync(path.join(SELLER_DIR, 'icon-bg-1920x1080.jpg')) &&
+    writeIfMissing(path.join(SELLER_DIR, 'icon-bg-1920x1080.png'), () => renderBrandedRgb(1920, 1080))) placeholders.push('icon-bg-1920x1080.png');
+for (const f of ['icon.png', 'seller-assets/icon-512x423.png', 'seller-assets/logo-1920x1080.png']) {
+  assertUnder300k(path.join(TIZEN_DIR, f));
+}
+if (placeholders.length) console.warn(`WARNING: generated placeholder artwork for: ${placeholders.join(', ')}`);
 
 // 2. Build ZIP archive (.wgt is a standard ZIP archive containing config.xml, icon.png, and app/*)
 function createZipArchive(entries) {
@@ -211,13 +221,18 @@ function createZipArchive(entries) {
   return Buffer.concat([...localParts, centralBuf, eocd]);
 }
 
-const wgtFiles = [
-  'config.xml',
-  'icon.png',
-  'app/index.html',
-  'app/player.css',
-  'app/player.js',
-];
+// Package config.xml, icon.png and everything under app/ (no dotfiles)
+function listFiles(dirRel) {
+  const out = [];
+  for (const ent of fs.readdirSync(path.join(TIZEN_DIR, dirRel), { withFileTypes: true })) {
+    if (ent.name.startsWith('.')) continue;
+    const rel = dirRel + '/' + ent.name;
+    if (ent.isDirectory()) out.push(...listFiles(rel));
+    else out.push(rel);
+  }
+  return out.sort();
+}
+const wgtFiles = ['config.xml', 'icon.png', ...listFiles('app')];
 
 const entries = wgtFiles.map((relPath) => ({
   relPath,

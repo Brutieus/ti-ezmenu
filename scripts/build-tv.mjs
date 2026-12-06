@@ -32,7 +32,50 @@ if (gzippedBytes > maxGzipBytes) {
   throw new Error(`TV player bundle gzipped size (${gzippedBytes} B) exceeds 300 KB limit.`);
 }
 
-const cssCode = fs.readFileSync(path.join(SRC_DIR, 'player.css'), 'utf8');
+// Legacy Samsung TV CSS fallbacks: clamp()/min()/max() need Chromium 79+, but 2018-2021 Samsung TVs
+// run Chromium 56-76 and would drop those declarations entirely. Before each such declaration we insert
+// a plain-px fallback computed for the fixed 1920x1080 TV stage. Newer engines still use the clamp() line.
+const STAGE = { vw: 1920 / 100, vh: 1080 / 100, vmin: 1080 / 100, vmax: 1920 / 100 };
+
+function lengthToPx(token) {
+  const m = /^(-?\d*\.?\d+)(px|vw|vh|vmin|vmax)?$/.exec(token.trim());
+  if (!m) return null;
+  const n = parseFloat(m[1]);
+  const unit = m[2] || 'px';
+  return unit === 'px' ? n : n * STAGE[unit];
+}
+
+function evalCssMathFn(name, argsStr) {
+  const parts = argsStr.split(',').map((a) => lengthToPx(a));
+  if (parts.some((v) => v === null)) return null;
+  if (name === 'clamp') {
+    if (parts.length !== 3) return null;
+    return Math.max(parts[0], Math.min(parts[1], parts[2]));
+  }
+  return name === 'min' ? Math.min(...parts) : Math.max(...parts);
+}
+
+function addLegacyCssFallbacks(css) {
+  let added = 0;
+  const out = css.replace(/^(\s*)([a-z-]+)\s*:\s*([^;{}]*\b(?:clamp|min|max)\([^;{}]*);/gm, (whole, indent, prop, value) => {
+    let ok = true;
+    const fallback = value.replace(/\b(clamp|min|max)\(([^()]*)\)/g, (fnWhole, name, args) => {
+      const px = evalCssMathFn(name, args);
+      if (px === null) {
+        ok = false;
+        return fnWhole;
+      }
+      return `${Math.round(px * 10) / 10}px`;
+    });
+    if (!ok || /\b(clamp|min|max)\(/.test(fallback)) return whole;
+    added++;
+    return `${indent}${prop}: ${fallback};\n${whole}`;
+  });
+  return { css: out, added };
+}
+
+const rawCss = fs.readFileSync(path.join(SRC_DIR, 'player.css'), 'utf8');
+const { css: cssCode, added: legacyFallbacks } = addLegacyCssFallbacks(rawCss);
 const rawHtml = fs.readFileSync(path.join(SRC_DIR, 'index.html'), 'utf8');
 
 // 1. Browser /tv output (same-origin API, explicit /tv/ asset paths so /tv and /tv/ both work, removes $WEBAPIS script tag)
@@ -52,5 +95,5 @@ fs.writeFileSync(path.join(TIZEN_OUT_DIR, 'player.css'), cssCode);
 fs.writeFileSync(path.join(TIZEN_OUT_DIR, 'player.js'), jsCode);
 
 console.log(
-  `TV Player built & verified: ES2015 acorn check PASSED, ${(gzippedBytes / 1024).toFixed(1)} KB gzipped (< 300 KB).`
+  `TV Player built & verified: ES2015 acorn check PASSED, ${(gzippedBytes / 1024).toFixed(1)} KB gzipped (< 300 KB), ${legacyFallbacks} legacy CSS fallbacks added.`
 );

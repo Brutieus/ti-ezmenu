@@ -81,6 +81,7 @@ body {
   color: #92400e;
   padding: 10px 24px;
   border-radius: 999px;
+  font-size: 16.2px;
   font-size: clamp(14px, 1.5vmin, 22px);
   font-weight: 700;
   box-shadow: 0 10px 28px rgba(17, 24, 39, 0.14);
@@ -96,26 +97,34 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  padding: 41px;
   padding: clamp(20px, 3.8vmin, 56px);
 }
 
 .tv-topbar {
+  width: 1280px;
   width: min(1280px, 94vw);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-bottom: 28.1px;
   margin-bottom: clamp(16px, 2.6vmin, 34px);
 }
 
 .tv-logo-lockup {
   display: inline-flex;
   align-items: baseline;
-  gap: 6px;
   white-space: nowrap;
   padding-top: 8px;
 }
 
+/* Flexbox gap needs Chromium 84+; 2018-2021 Samsung TVs use child margins instead */
+.tv-logo-lockup > * + * {
+  margin-left: 6px;
+}
+
 .tv-logo-ti {
+  font-size: 34.6px;
   font-size: clamp(24px, 3.2vmin, 40px);
   font-weight: 800;
   color: #4e5258;
@@ -123,6 +132,7 @@ body {
 }
 
 .tv-logo-ez {
+  font-size: 32.4px;
   font-size: clamp(22px, 3vmin, 38px);
   font-weight: 700;
   color: #e5b526;
@@ -132,6 +142,7 @@ body {
 .tv-logo-menu {
   font-family: 'Segoe Script', 'Bradley Hand', 'Snell Roundhand', Georgia, cursive;
   font-style: italic;
+  font-size: 35.6px;
   font-size: clamp(24px, 3.3vmin, 42px);
   font-weight: 600;
   color: #e5b526;
@@ -140,9 +151,13 @@ body {
 }
 
 .welcome-grid {
+  width: 1280px;
   width: min(1280px, 94vw);
   display: grid;
   grid-template-columns: minmax(290px, 0.95fr) minmax(320px, 1.05fr);
+  grid-gap: 36.7px;
+  grid-gap: clamp(20px, 3.4vmin, 48px);
+  gap: 36.7px;
   gap: clamp(20px, 3.4vmin, 48px);
   align-items: stretch;
 }
@@ -159,7 +174,9 @@ body {
 .qr-panel {
   background: #ffffff;
   border: 2px solid #f2d16b;
+  border-radius: 23.8px;
   border-radius: clamp(18px, 2.2vmin, 28px);
+  padding: 36.7px;
   padding: clamp(22px, 3.4vmin, 44px);
   text-align: center;
   display: flex;
@@ -172,7 +189,9 @@ body {
 .action-panel {
   background: #ffffff;
   border: 1.5px solid #e5e7eb;
+  border-radius: 23.8px;
   border-radius: clamp(18px, 2.2vmin, 28px);
+  padding: 36.7px;
   padding: clamp(22px, 3.4vmin, 44px);
   display: flex;
   flex-direction: column;
@@ -187,35 +206,45 @@ body {
   background: #fff8e1;
   border: 1px solid #f3cf55;
   color: #9a6b00;
+  font-size: 15.1px;
   font-size: clamp(12px, 1.4vmin, 19px);
   font-weight: 700;
+  margin-bottom: 19.4px;
   margin-bottom: clamp(12px, 1.8vmin, 22px);
 }
 
 .tv-h1 {
+  font-size: 41px;
   font-size: clamp(26px, 3.8vmin, 48px);
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.02em;
+  margin-bottom: 15.1px;
   margin-bottom: clamp(10px, 1.4vmin, 18px);
   color: #1c1f23;
 }
 
 .tv-sub {
+  font-size: 18.9px;
   font-size: clamp(14px, 1.75vmin, 22px);
   color: #4b5563;
   line-height: 1.5;
+  margin-bottom: 25.9px;
   margin-bottom: clamp(18px, 2.4vmin, 30px);
 }
 
 .qr-box {
+  width: 248.4px;
   width: clamp(170px, 23vmin, 270px);
+  height: 248.4px;
   height: clamp(170px, 23vmin, 270px);
   background: #ffffff;
+  padding: 14px;
   padding: clamp(10px, 1.3vmin, 16px);
   border-radius: 18px;
   border: 2px solid #eef0f4;
   box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+  margin-bottom: 21.6px;
   margin-bottom: clamp(14px, 2vmin, 24px);
   display: block;
 }
@@ -227,14 +256,17 @@ body {
 }
 
 .pair-code {
+  font-size: 44.3px;
   font-size: clamp(26px, 4.1vmin, 52px);
   font-weight: 900;
   letter-spacing: 0.14em;
   color: #1c1f23;
   background: #fff8e1;
   border: 2px solid #f3cf55;
+  padding: 11.9px 25.9px;
   padding: clamp(8px, 1.1vmin, 14px) clamp(18px, 2.4vmin, 32px);
   border-radius: 14px;
+  margin-bottom: 15.1px;
   margin-bottom: clamp(10px, 1.4vmin, 16px);
 }
 
@@ -242,12 +274,15 @@ body {
 .tv-btn {
   display: block;
   width: 100%;
+  padding: 19.4px 25.9px;
   padding: clamp(13px, 1.8vmin, 22px) clamp(18px, 2.4vmin, 28px);
+  margin-bottom: 14px;
   margin-bottom: clamp(10px, 1.3vmin, 16px);
   border-radius: 12px;
   border: 2px solid #d5d9e0;
   background: #ffffff;
   color: #22252a;
+  font-size: 20.5px;
   font-size: clamp(15px, 1.9vmin, 24px);
   font-weight: 700;
   text-align: left;
@@ -280,16 +315,20 @@ body {
 
 /* Native TV Form Inputs (Samsung IME compatible) */
 .form-card {
+  width: 760px;
   width: min(760px, 94vw);
   background: #ffffff;
   border: 2px solid #f2d16b;
+  border-radius: 23.8px;
   border-radius: clamp(18px, 2.2vmin, 28px);
+  padding: 38.9px;
   padding: clamp(24px, 3.6vmin, 48px);
   box-shadow: 0 16px 44px rgba(17, 24, 39, 0.08);
 }
 
 .tv-label {
   display: block;
+  font-size: 17.8px;
   font-size: clamp(14px, 1.65vmin, 20px);
   color: #374151;
   font-weight: 700;
@@ -298,12 +337,15 @@ body {
 
 .tv-input {
   width: 100%;
+  padding: 17.3px 21.6px;
   padding: clamp(12px, 1.6vmin, 20px) clamp(14px, 2vmin, 22px);
+  margin-bottom: 20.5px;
   margin-bottom: clamp(14px, 1.9vmin, 22px);
   border-radius: 12px;
   border: 2px solid #d5d9e0;
   background: #ffffff;
   color: #17191c;
+  font-size: 21.6px;
   font-size: clamp(16px, 2vmin, 26px);
 }
 
@@ -313,6 +355,7 @@ body {
   color: #b91c1c;
   padding: 14px 18px;
   border-radius: 12px;
+  font-size: 17.8px;
   font-size: clamp(14px, 1.65vmin, 20px);
   font-weight: 600;
   margin-bottom: 18px;
@@ -362,6 +405,7 @@ body {
 .browse-shell {
   width: 100%;
   height: 100%;
+  padding: 43.2px;
   padding: clamp(24px, 4vmin, 56px);
   background: #f8f9fb;
   overflow-y: auto;
@@ -371,14 +415,21 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
   flex-wrap: wrap;
+  margin-bottom: 32.4px;
   margin-bottom: clamp(20px, 3vmin, 36px);
+}
+
+.browse-header > * + * {
+  margin-left: 16px;
 }
 
 .browse-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-gap: 25.9px;
+  grid-gap: clamp(16px, 2.4vmin, 28px);
+  gap: 25.9px;
   gap: clamp(16px, 2.4vmin, 28px);
 }
 
@@ -409,6 +460,7 @@ body {
 
 .browse-caption {
   padding: 14px 18px;
+  font-size: 19.4px;
   font-size: clamp(16px, 1.8vmin, 22px);
   font-weight: 700;
   color: #1c1f23;
@@ -430,11 +482,14 @@ body {
   padding: 14px 20px;
   display: flex;
   align-items: center;
-  gap: 10px;
   flex-wrap: wrap;
   justify-content: center;
   max-width: 94vw;
   box-shadow: 0 20px 50px rgba(17, 24, 39, 0.35);
+}
+
+.overlay-bar > * {
+  margin: 5px;
 }
 
 .overlay-btn {
@@ -443,6 +498,7 @@ body {
   border: 2px solid #d5d9e0;
   background: #ffffff;
   color: #1c1f23;
+  font-size: 17.8px;
   font-size: clamp(14px, 1.65vmin, 20px);
   font-weight: 700;
   cursor: pointer;
@@ -464,11 +520,61 @@ body {
 }
 
 .exit-card {
+  width: 620px;
   width: min(620px, 92vw);
   background: #ffffff;
   border: 2px solid #f2d16b;
   border-radius: 24px;
+  padding: 43.2px;
   padding: clamp(24px, 4vmin, 44px);
   text-align: center;
   box-shadow: 0 24px 60px rgba(17, 24, 39, 0.3);
+}
+
+/* ==========================================================================
+   Legacy Samsung TV fallbacks (2018 Tizen 4.0 = Chromium 56, 2019 Tizen 5.0 = Chromium 63)
+   CSS Grid needs Chromium 57+, aspect-ratio needs 88+. clamp()/min()/max() fallbacks
+   are injected at build time by scripts/build-tv.mjs (computed for the 1920x1080 TV stage).
+   ========================================================================== */
+@supports not (display: grid) {
+  .welcome-grid {
+    display: flex;
+    align-items: stretch;
+  }
+  .welcome-grid > * {
+    flex: 1 1 0;
+  }
+  .welcome-grid > * + * {
+    margin-left: 37px;
+  }
+  .browse-grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin: -13px;
+  }
+  .browse-grid > * {
+    width: 280px;
+    flex: 1 1 280px;
+    margin: 13px;
+  }
+}
+
+@supports not (aspect-ratio: 16 / 9) {
+  .browse-thumb {
+    position: relative;
+    height: 0;
+    padding-top: 56.25%;
+  }
+  .browse-thumb > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .browse-thumb > span {
+    top: 50%;
+    left: 50%;
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+  }
 }

@@ -15,12 +15,17 @@
 npm run build:wgt
 ```
 This outputs:
-- `samsung-tizen/app/` — Self-contained local HTML/CSS/ES2015 JS player (`https://tiezmenu.com` API origin)
-- `samsung-tizen/icon.png` — `512x423` 24-bit RGB PNG (`< 300 KB`)
-- `samsung-tizen/seller-assets/logo-1920x1080.png` — `1920x1080` 32-bit RGBA PNG with transparency
-- `samsung-tizen/seller-assets/icon-bg-1920x1080.png` — `1920x1080` 24-bit RGB PNG (`< 300 KB`)
-- `samsung-tizen/seller-assets/detail-bg-1920x1080.jpg` — `1920x1080` background (`< 2 MB`, right-weighted composition)
-- `samsung-tizen/dist/TIEZMenu-unsigned.wgt` — Ready to sign with Tizen Studio CLI
+- `samsung-tizen/app/` — Self-contained local HTML/CSS/ES2015 JS player (`https://tiezmenu.com` API origin). The CSS gets
+  plain-px fallbacks for every `clamp()/min()/max()` (Chromium 79+) plus `@supports` fallbacks for CSS Grid and
+  `aspect-ratio`, so 2018–2021 TVs (Chromium 56–76) lay out correctly.
+- `samsung-tizen/dist/TIEZMenu-unsigned.wgt` — config.xml + icon.png + everything in app/, ready to sign with Tizen Studio
+
+Brand artwork (kept in git, never overwritten by the build; placeholders are generated only if a file is missing):
+- `samsung-tizen/icon.png` and `seller-assets/icon-512x423.png` — 512x423 24-bit RGB PNG (< 300 KB)
+- `seller-assets/logo-1920x1080.png` — 1920x1080 32-bit RGBA PNG, transparent (< 300 KB)
+- `seller-assets/icon-bg-1920x1080.jpg` — 1920x1080 JPG icon background (< 300 KB)
+- `seller-assets/detail-bg-1920x1080.jpg` — 1920x1080 app-detail background (< 2 MB, key content in the right 60%)
+- Screenshots, store text, QA instructions and the submission checklist: `/workspace/tiezmenu-plan/submission/`
 
 ## Signing with Your Tizen Author & Distributor Certificates
 Certificates (`.p12`) and passwords stay **strictly outside git**. Once you create a certificate profile in Tizen Studio Certificate Manager (with the Samsung Certificate Extension):

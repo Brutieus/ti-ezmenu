@@ -1069,9 +1069,9 @@ function showExitConfirmation(): void {
     '<div class="exit-card">' +
     '  <h2 class="tv-h1">Exit TI EZMenu?</h2>' +
     '  <p class="tv-sub">Your paired screen stays saved and will resume automatically next time you launch TI EZMenu.</p>' +
-    '  <div style="display:flex;gap:16px;">' +
+    '  <div style="display:flex;">' +
     '    <button type="button" id="btn-exit-stay" class="tv-btn tv-btn-primary tv-focusable" style="text-align:center;margin:0;">No, Stay</button>' +
-    '    <button type="button" id="btn-exit-yes" class="tv-btn tv-focusable" style="text-align:center;margin:0;">Yes, Exit</button>' +
+    '    <button type="button" id="btn-exit-yes" class="tv-btn tv-focusable" style="text-align:center;margin:0 0 0 16px;">Yes, Exit</button>' +
     '  </div>' +
     '</div>';
 
@@ -1183,7 +1183,8 @@ document.addEventListener('keydown', function (e: KeyboardEvent) {
       if (focused.tagName === 'INPUT') {
         e.preventDefault();
         focused.focus();
-      } else if (document.activeElement !== focused) {
+      } else if (document.activeElement !== focused || (focused.tagName !== 'BUTTON' && focused.tagName !== 'A')) {
+        // Buttons/links activate natively on OK; focusable <div> tiles (browse grid) do not, so click them here.
         e.preventDefault();
         focused.click();
       }
@@ -1205,11 +1206,34 @@ document.addEventListener('keydown', function (e: KeyboardEvent) {
   }
 });
 
+// Samsung multitasking rule: stop media while the app is hidden (Home / Smart Hub / source change)
+// and resume where it was when the user returns.
+function getActiveVideo(): HTMLVideoElement | null {
+  return appViewEl.querySelector('video') as HTMLVideoElement | null;
+}
+
 document.addEventListener('visibilitychange', function () {
   if (document.hidden) {
     setTvScreensaver(false);
+    const hiddenVideo = getActiveVideo();
+    if (hiddenVideo && !hiddenVideo.paused) {
+      try {
+        hiddenVideo.pause();
+      } catch {
+        // ignore
+      }
+    }
   } else if ((currentView === 'loop' || currentView === 'viewer' || currentView === 'static') && !isPaused) {
     setTvScreensaver(true);
+    const resumeVideo = getActiveVideo();
+    if (resumeVideo && resumeVideo.paused) {
+      try {
+        const playResult: any = resumeVideo.play();
+        if (playResult && typeof playResult.catch === 'function') playResult.catch(function () {});
+      } catch {
+        // ignore
+      }
+    }
     fetchManifestAndRender(false);
   }
 });

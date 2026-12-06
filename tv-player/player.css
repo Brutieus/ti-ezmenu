@@ -110,9 +110,13 @@ body {
 .tv-logo-lockup {
   display: inline-flex;
   align-items: baseline;
-  gap: 6px;
   white-space: nowrap;
   padding-top: 8px;
+}
+
+/* Flexbox gap needs Chromium 84+; 2018-2021 Samsung TVs use child margins instead */
+.tv-logo-lockup > * + * {
+  margin-left: 6px;
 }
 
 .tv-logo-ti {
@@ -143,6 +147,7 @@ body {
   width: min(1280px, 94vw);
   display: grid;
   grid-template-columns: minmax(290px, 0.95fr) minmax(320px, 1.05fr);
+  grid-gap: clamp(20px, 3.4vmin, 48px);
   gap: clamp(20px, 3.4vmin, 48px);
   align-items: stretch;
 }
@@ -371,14 +376,18 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
   flex-wrap: wrap;
   margin-bottom: clamp(20px, 3vmin, 36px);
+}
+
+.browse-header > * + * {
+  margin-left: 16px;
 }
 
 .browse-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-gap: clamp(16px, 2.4vmin, 28px);
   gap: clamp(16px, 2.4vmin, 28px);
 }
 
@@ -430,11 +439,14 @@ body {
   padding: 14px 20px;
   display: flex;
   align-items: center;
-  gap: 10px;
   flex-wrap: wrap;
   justify-content: center;
   max-width: 94vw;
   box-shadow: 0 20px 50px rgba(17, 24, 39, 0.35);
+}
+
+.overlay-bar > * {
+  margin: 5px;
 }
 
 .overlay-btn {
@@ -471,4 +483,52 @@ body {
   padding: clamp(24px, 4vmin, 44px);
   text-align: center;
   box-shadow: 0 24px 60px rgba(17, 24, 39, 0.3);
+}
+
+/* ==========================================================================
+   Legacy Samsung TV fallbacks (2018 Tizen 4.0 = Chromium 56, 2019 Tizen 5.0 = Chromium 63)
+   CSS Grid needs Chromium 57+, aspect-ratio needs 88+. clamp()/min()/max() fallbacks
+   are injected at build time by scripts/build-tv.mjs (computed for the 1920x1080 TV stage).
+   ========================================================================== */
+@supports not (display: grid) {
+  .welcome-grid {
+    display: flex;
+    align-items: stretch;
+  }
+  .welcome-grid > * {
+    flex: 1 1 0;
+  }
+  .welcome-grid > * + * {
+    margin-left: 37px;
+  }
+  .browse-grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin: -13px;
+  }
+  .browse-grid > * {
+    width: 280px;
+    flex: 1 1 280px;
+    margin: 13px;
+  }
+}
+
+@supports not (aspect-ratio: 16 / 9) {
+  .browse-thumb {
+    position: relative;
+    height: 0;
+    padding-top: 56.25%;
+  }
+  .browse-thumb > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  .browse-thumb > span {
+    top: 50%;
+    left: 50%;
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+  }
 }
