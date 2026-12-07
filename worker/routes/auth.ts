@@ -12,6 +12,7 @@ import { verifyPasskeyAssertion, verifyPasskeyRegistration } from '../lib/webaut
 import { verifyTurnstileToken } from '../lib/turnstile';
 import { sendMail } from '../lib/email';
 import { checkRateLimit, writeAuditLog } from '../lib/rate-limit';
+import { parseSignupFullName } from '../lib/signup-name';
 
 export const authRoutes = new Hono<AppContext>();
 
@@ -204,6 +205,11 @@ authRoutes.post('/signup', async (c) => {
     return c.json({ error: 'Password must be at least 10 characters long.' }, 400);
   }
 
+  const fullName = parseSignupFullName(body.full_name);
+  if (!fullName.ok) {
+    return c.json({ error: fullName.error }, 400);
+  }
+
   if (!isTv) {
     const ts = await verifyTurnstileToken(c.env, body['cf-turnstile-response'], 'signup', ip);
     if (!ts.ok) return c.json({ error: ts.error || 'Captcha verification failed.' }, 403);
@@ -223,7 +229,7 @@ authRoutes.post('/signup', async (c) => {
       `INSERT INTO users (id, email, password_hash, full_name, phone, role)
        VALUES (?, ?, ?, ?, ?, 'user')`
     )
-      .bind(userId, email, pwHash, (body.full_name || '').trim(), (body.phone || '').trim())
+      .bind(userId, email, pwHash, fullName.value, (body.phone || '').trim())
       .run();
 
     await createAndSendEmailToken(c.env, c.req.url, userId, email, 'verify_email', 60 * 24);

@@ -337,6 +337,24 @@ function scheduleDevicePoll(delayMs: number): void {
   }, delayMs);
 }
 
+const EYE_SVG =
+  '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+const EYE_OFF_SVG =
+  '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+
+function bindPasswordToggle(): void {
+  const input = document.getElementById('tv-pw-input') as HTMLInputElement | null;
+  const btn = document.getElementById('btn-tv-toggle-pw') as HTMLButtonElement | null;
+  if (!input || !btn) return;
+  btn.addEventListener('click', function () {
+    const showing = input.type === 'text';
+    input.type = showing ? 'password' : 'text';
+    btn.setAttribute('aria-pressed', showing ? 'false' : 'true');
+    btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+    btn.innerHTML = showing ? EYE_SVG : EYE_OFF_SVG;
+  });
+}
+
 // ============================================================================
 // In-TV Email Sign-In & Sign-Up (Samsung IME Native Inputs — Seller Office 5.6(a))
 // ============================================================================
@@ -353,10 +371,19 @@ function showEmailAuthForm(mode: 'signin' | 'signup', errorMsg?: string): void {
     '  <div class="form-card">' +
     '    <h1 class="tv-h1">' + (isSignup ? 'Create Free Account' : 'Sign In with Email') + '</h1>' +
     (errorMsg ? '<div class="tv-error">' + escapeHtml(errorMsg) + '</div>' : '') +
+    (isSignup
+      ? '    <label class="tv-label" for="tv-name-input">Your Name or Restaurant Name (required)</label>' +
+        '    <input id="tv-name-input" type="text" class="tv-input tv-focusable" placeholder="e.g. Oak & Ember Grill" maxlength="100" autocomplete="off" />'
+      : '') +
     '    <label class="tv-label" for="tv-email-input">Email Address (Press OK to open TV keyboard)</label>' +
     '    <input id="tv-email-input" type="email" class="tv-input tv-focusable" placeholder="owner@restaurant.com" autocomplete="off" />' +
     '    <label class="tv-label" for="tv-pw-input">Password ' + (isSignup ? '(10+ characters)' : '') + '</label>' +
-    '    <input id="tv-pw-input" type="password" class="tv-input tv-focusable" placeholder="••••••••••" />' +
+    '    <div class="tv-pw-row">' +
+    '      <input id="tv-pw-input" type="password" class="tv-input tv-focusable" placeholder="••••••••••" />' +
+    '      <button type="button" id="btn-tv-toggle-pw" class="tv-pw-toggle tv-focusable" aria-label="Show password" aria-pressed="false">' +
+    EYE_SVG +
+    '      </button>' +
+    '    </div>' +
     '    <button type="button" id="btn-tv-submit" class="tv-btn tv-btn-primary tv-focusable">' +
     (isSignup ? 'Create Account & Send Verification Email' : 'Sign In') +
     '    </button>' +
@@ -373,8 +400,18 @@ function showEmailAuthForm(mode: 'signin' | 'signup', errorMsg?: string): void {
     '</div>';
 
   document.getElementById('btn-tv-submit')!.addEventListener('click', function () {
+    const nameEl = document.getElementById('tv-name-input') as HTMLInputElement | null;
+    const nameVal = nameEl ? (nameEl.value || '').trim() : '';
     const emailVal = ((document.getElementById('tv-email-input') as HTMLInputElement).value || '').trim();
     const pwVal = (document.getElementById('tv-pw-input') as HTMLInputElement).value || '';
+    if (isSignup && !nameVal) {
+      showEmailAuthForm(mode, 'Please enter your name or restaurant name.');
+      return;
+    }
+    if (isSignup && nameVal.length > 100) {
+      showEmailAuthForm(mode, 'Name or restaurant name must be 100 characters or fewer.');
+      return;
+    }
     if (!emailVal || !pwVal) {
       showEmailAuthForm(mode, 'Please enter both your email address and password.');
       return;
@@ -385,7 +422,13 @@ function showEmailAuthForm(mode: 'signin' | 'signup', errorMsg?: string): void {
     }
 
     const endpoint = isSignup ? '/api/auth/signup' : '/api/auth/login';
-    postJson(endpoint, { email: emailVal, password: pwVal, client: 'tv' })
+    const payload: { email: string; password: string; client: 'tv'; full_name?: string } = {
+      email: emailVal,
+      password: pwVal,
+      client: 'tv',
+    };
+    if (isSignup) payload.full_name = nameVal;
+    postJson(endpoint, payload)
       .then(function (res) {
         if (res.status >= 400) {
           showEmailAuthForm(mode, res.data?.error || 'Authentication failed.');
@@ -419,6 +462,7 @@ function showEmailAuthForm(mode: 'signin' | 'signup', errorMsg?: string): void {
     showWelcomeScreen();
   });
 
+  bindPasswordToggle();
   applyFocus(0);
 }
 

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { apiFetch } from '../lib/api';
+import { PasswordInput } from '../components/PasswordInput';
 import { useAuth } from '../context/AuthContext';
 
 export function TokenActionPage({
@@ -88,10 +89,10 @@ export function TokenActionPage({
             </p>
             <div className="field">
               <label>New Password</label>
-              <input
-                type="password"
+              <PasswordInput
                 required
                 minLength={10}
+                autoComplete="new-password"
                 className="input"
                 placeholder="At least 10 characters"
                 value={newPassword}

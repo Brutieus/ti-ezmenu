@@ -349,6 +349,62 @@ body {
   font-size: clamp(16px, 2vmin, 26px);
 }
 
+/* Password row: input + show/hide eye. Table layout first (Chromium 56), flex preferred. */
+.tv-pw-row {
+  display: table;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: stretch;
+  -webkit-align-items: stretch;
+  align-items: stretch;
+  width: 100%;
+  margin-bottom: 22px;
+  margin-bottom: 20.5px;
+  margin-bottom: clamp(14px, 1.9vmin, 22px);
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.tv-pw-row .tv-input {
+  display: table-cell;
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  width: 100%;
+  margin-bottom: 0;
+  vertical-align: middle;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.tv-pw-toggle {
+  display: table-cell;
+  -webkit-flex: 0 0 76px;
+  flex: 0 0 76px;
+  width: 76px;
+  min-width: 76px;
+  padding: 0 12px;
+  margin: 0;
+  vertical-align: middle;
+  border-radius: 0 12px 12px 0;
+  border: 2px solid #d5d9e0;
+  border-left: 0;
+  background: #ffffff;
+  color: #374151;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+
+.tv-pw-toggle svg {
+  display: block;
+  margin: 0 auto;
+  width: 28px;
+  height: 28px;
+}
+
 .tv-error {
   background: #fef2f2;
   border: 1.5px solid #fecaca;

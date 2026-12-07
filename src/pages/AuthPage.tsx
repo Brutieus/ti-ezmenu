@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Fingerprint, Mail, Lock, User, ArrowRight, KeyRound } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { apiFetch, isPasskeySupported, loginWithPasskeyInBrowser } from '../lib/api';
+import { PasswordInput } from '../components/PasswordInput';
 
 declare global {
   interface Window {
@@ -75,6 +76,29 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
     e.preventDefault();
     setError('');
     setInfo('');
+    if (mode === 'signup') {
+      const name = fullName.trim();
+      if (!name) {
+        setError('Please enter your name or restaurant name.');
+        return;
+      }
+      if (name.length > 100) {
+        setError('Name or restaurant name must be 100 characters or fewer.');
+        return;
+      }
+    }
+    if (!email.trim()) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    if (!password) {
+      setError('Please enter your password.');
+      return;
+    }
+    if (mode === 'signup' && password.length < 10) {
+      setError('Password must be at least 10 characters long.');
+      return;
+    }
     setBusy(true);
     try {
       if (mode === 'signup') {
@@ -83,7 +107,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
           body: JSON.stringify({
             email,
             password,
-            full_name: fullName,
+            full_name: fullName.trim(),
             client: 'web',
             'cf-turnstile-response': turnstileToken || undefined,
           }),
@@ -220,14 +244,18 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
         <div className="divider-text">or with email & password</div>
 
         {!showForgot ? (
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit} noValidate>
             {mode === 'signup' && (
               <div className="field">
-                <label htmlFor="fullName">Your Name or Restaurant Name</label>
+                <label htmlFor="fullName">Your Name or Restaurant Name (required)</label>
                 <div style={{ position: 'relative' }}>
                   <input
                     id="fullName"
                     type="text"
+                    required
+                    aria-required="true"
+                    maxLength={100}
+                    autoComplete="organization"
                     className="input"
                     placeholder="e.g. Brad — Oak & Ember Grill"
                     value={fullName}
@@ -275,9 +303,8 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
                   </button>
                 )}
               </div>
-              <input
+              <PasswordInput
                 id="password"
-                type="password"
                 required
                 minLength={mode === 'signup' ? 10 : 1}
                 autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}

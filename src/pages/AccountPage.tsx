@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { apiFetch, formatBytes, isPasskeySupported, registerPasskeyInBrowser } from '../lib/api';
+import { PasswordInput } from '../components/PasswordInput';
 
 export function AccountPage() {
   const { user, identities, passkeys, backupEmails, refreshAuth, logout } = useAuth();
@@ -563,9 +564,9 @@ export function AccountPage() {
             {user.has_password && (
               <div className="field" style={{ marginBottom: 10 }}>
                 <label>Current Password</label>
-                <input
-                  type="password"
+                <PasswordInput
                   required
+                  autoComplete="current-password"
                   className="input"
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
@@ -575,10 +576,10 @@ export function AccountPage() {
 
             <div className="field" style={{ marginBottom: 10 }}>
               <label>{user.has_password ? 'New Password (min 10 chars)' : 'Create Password (min 10 chars)'}</label>
-              <input
-                type="password"
+              <PasswordInput
                 required
                 minLength={10}
+                autoComplete="new-password"
                 className="input"
                 placeholder="At least 10 characters"
                 value={newPassword}
@@ -716,9 +717,9 @@ export function AccountPage() {
           {user.has_password && (
             <div className="field">
               <label>Confirm Password</label>
-              <input
-                type="password"
+              <PasswordInput
                 required
+                autoComplete="current-password"
                 className="input"
                 value={emailChangePw}
                 onChange={(e) => setEmailChangePw(e.target.value)}
@@ -772,9 +773,9 @@ export function AccountPage() {
                 : 'Type DELETE to permanently wipe account & all menus'}
             </label>
             {user.has_password ? (
-              <input
-                type="password"
+              <PasswordInput
                 required
+                autoComplete="current-password"
                 className="input"
                 placeholder="Your password"
                 value={deletePassword}

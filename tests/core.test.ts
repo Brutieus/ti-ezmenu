@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bytesToBase64Url, hashPassword, verifyPassword } from '../worker/lib/crypto';
+import { parseSignupFullName, SIGNUP_FULL_NAME_MAX } from '../worker/lib/signup-name';
 import { verifyPasskeyAssertion, verifyPasskeyRegistration } from '../worker/lib/webauthn';
 import {
   inspectR2Asset,
@@ -308,3 +309,25 @@ describe('Three-Layer Media Inspector (Build Plan Limits)', () => {
     expect(rslow.warnings.some((w) => w.includes('+faststart'))).toBe(true);
   });
 });
+
+describe('Signup full name validation', () => {
+  it('requires a trimmed non-empty name', () => {
+    expect(parseSignupFullName('').ok).toBe(false);
+    expect(parseSignupFullName('   ').ok).toBe(false);
+    expect(parseSignupFullName(undefined).ok).toBe(false);
+    expect(parseSignupFullName(null).ok).toBe(false);
+    const empty = parseSignupFullName(' ');
+    if (empty.ok) throw new Error('expected failure');
+    expect(empty.error).toMatch(/name or restaurant name/i);
+  });
+
+  it('accepts a trimmed name and rejects overly long values', () => {
+    const ok = parseSignupFullName('  Oak & Ember Grill  ');
+    expect(ok).toEqual({ ok: true, value: 'Oak & Ember Grill' });
+    const tooLong = parseSignupFullName('A'.repeat(SIGNUP_FULL_NAME_MAX + 1));
+    expect(tooLong.ok).toBe(false);
+    const atMax = parseSignupFullName('A'.repeat(SIGNUP_FULL_NAME_MAX));
+    expect(atMax).toEqual({ ok: true, value: 'A'.repeat(SIGNUP_FULL_NAME_MAX) });
+  });
+});
+

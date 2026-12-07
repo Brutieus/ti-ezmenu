@@ -1,0 +1,7 @@
+# Changelog
+
+## 2026-12-07
+
+- Added a show/hide password eye toggle on every website password field (sign-up, sign-in, reset password, and Account page change/confirm/delete password fields). The control has an accessible `aria-label` and `aria-pressed` state.
+- Added the same remote-friendly password eye on the Samsung TV / `/tv` sign-in and sign-up screens. The toggle is in the D-pad focus order next to the password field, and OK shows or hides the password. Layout uses table + flex fallbacks for Chromium 56 (2018 Tizen 4.0) TVs.
+- The "Your Name or Restaurant Name" field is now required on web and TV email sign-up. It is enforced in the browser/TV UI and by `POST /api/auth/signup` (trimmed, non-empty, max 100 characters, HTTP 400 with a clear error). Existing accounts without a name are unchanged. Google/X sign-up is not blocked if the provider omits a name; the account is created with the provider display name when available (or an empty name) and the user can add one later on the Account page.
