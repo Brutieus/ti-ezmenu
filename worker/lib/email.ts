@@ -1,5 +1,7 @@
 import type { Bindings } from '../types';
 
+const SUPPORT_EMAIL = 'support@totallyimpressivemke.com';
+
 export interface SendMailInput {
   to: string;
   subject: string;
@@ -18,6 +20,7 @@ export async function sendMail(env: Bindings, msg: SendMailInput): Promise<void>
       },
       body: JSON.stringify({
         from: env.EMAIL_FROM || 'TI EZMenu <noreply@tiezmenu.com>',
+        reply_to: SUPPORT_EMAIL,
         to: [msg.to],
         subject: msg.subject,
         html: msg.html,

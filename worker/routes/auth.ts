@@ -91,15 +91,26 @@ async function createAndSendEmailToken(
     purpose === 'verify_email'
       ? 'Verify your TI EZMenu email address'
       : 'Reset your TI EZMenu password';
-  const text =
+  const intro =
     purpose === 'verify_email'
-      ? `Welcome to TI EZMenu! Click to verify your email address: ${link}`
-      : `A password reset was requested for your TI EZMenu account. Reset link (valid ${ttlMinutes} min): ${link}`;
+      ? 'Click below to verify your email address and start managing your digital menu boards.'
+      : 'A password reset was requested for your TI EZMenu account. Click below to set a new password.';
+  const text = `TI EZMenu
+
+${intro}
+
+${link}
+
+If you did not request this, you can ignore this email.
+
+Totally Impressive
+support@totallyimpressivemke.com`;
   const html = `<div style="font-family:sans-serif;max-width:520px;margin:0 auto;padding:24px;background:#14110F;color:#F8F5F0;border:1px solid #C89B3C;border-radius:12px;">
     <h2 style="color:#E2B857;margin-top:0;">TI EZMenu</h2>
-    <p>${purpose === 'verify_email' ? 'Click below to verify your email address and start managing your digital menu boards.' : 'Click below to set a new password for your TI EZMenu account.'}</p>
+    <p>${intro}</p>
     <p style="margin:24px 0;"><a href="${link}" style="background:#C89B3C;color:#14110F;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;">${purpose === 'verify_email' ? 'Verify Email Address' : 'Reset Password'}</a></p>
     <p style="font-size:12px;color:#A89F91;">Or copy this URL: ${link}</p>
+    <p style="font-size:12px;color:#A89F91;margin-top:24px;">Totally Impressive<br>Questions? Reply to this email or write to support@totallyimpressivemke.com</p>
   </div>`;
 
   await sendMail(env, { to: toEmail, subject, html, text, actionUrl: link });
