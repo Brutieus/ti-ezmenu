@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   User,
   Phone,
@@ -312,7 +312,7 @@ export function AccountPage() {
         <div className="card">
           <h2 style={{ marginTop: 0, fontSize: '1.2rem' }}>Account Plan & Storage</h2>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontSize: '0.9rem' }}>
-            <span>Launch Tier (Free)</span>
+            <span>Beta Launch Tier (Free)</span>
             <strong style={{ color: 'var(--gold-bright)' }}>
               {formatBytes(user.storage_used_bytes)} / {formatBytes(user.storage_quota_bytes)}
             </strong>
@@ -331,6 +331,11 @@ export function AccountPage() {
                 <span className="badge badge-amber">Pending Verification</span>
               )}
             </div>
+          </div>
+          <div style={{ marginTop: 14 }}>
+            <Link to="/app/billing" className="btn btn-outline btn-sm">
+              View Billing &amp; Future Plans
+            </Link>
           </div>
         </div>
       </div>

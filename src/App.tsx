@@ -13,6 +13,7 @@ import { ActivatePage } from './pages/ActivatePage';
 import { HelpPage, LegalPage, PrivacyKoPage, SupportPage } from './pages/HelpAndLegalPages';
 import { AdminPage } from './pages/AdminPage';
 import { AdminMediaPage } from './pages/AdminMediaPage';
+import { BillingPage } from './pages/BillingPage';
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -56,6 +57,8 @@ export function App() {
             <Route path="/verify-backup-email" element={<TokenActionPage kind="verify-backup-email" />} />
             <Route path="/activate" element={<ActivatePage />} />
             <Route path="/app/help" element={<HelpPage />} />
+            <Route path="/billing" element={<BillingPage />} />
+            <Route path="/app/billing" element={<BillingPage />} />
             <Route path="/terms" element={<LegalPage type="terms" />} />
             <Route path="/privacy" element={<LegalPage type="privacy" />} />
             <Route path="/privacy/ko" element={<PrivacyKoPage />} />

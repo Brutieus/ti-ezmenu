@@ -7,6 +7,7 @@ import {
   UserCog,
   LayoutDashboard,
   HelpCircle,
+  CreditCard,
   ShieldAlert,
   LogOut,
   MailCheck,
@@ -162,6 +163,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <NavLink to="/app/account" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
                   <UserCog size={16} /> Account
                 </NavLink>
+                <NavLink to="/app/billing" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+                  <CreditCard size={16} /> Billing
+                </NavLink>
                 <NavLink to="/app/help" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
                   <HelpCircle size={16} /> Help
                 </NavLink>
@@ -300,6 +304,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <a href="/tv" target="_blank" rel="noreferrer" style={{ color: 'var(--ink-body)' }}>
               Live TV Player
             </a>
+            <Link to="/billing" style={{ color: 'var(--ink-body)' }}>
+              Billing &amp; Plans
+            </Link>
             <Link to="/app/help" style={{ color: 'var(--ink-body)' }}>
               Video Export Guide
             </Link>
