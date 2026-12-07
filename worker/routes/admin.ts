@@ -1,8 +1,13 @@
 import { Hono } from 'hono';
-import type { AppContext } from '../types';
+import type { AppContext, Bindings } from '../types';
 import { writeAuditLog } from '../lib/rate-limit';
 
 export const adminRoutes = new Hono<AppContext>();
+
+function buildMediaUrl(env: Bindings, r2Key: string): string {
+  const base = (env.MEDIA_PUBLIC_BASE || '/media').replace(/\/$/, '');
+  return `${base}/${r2Key}`;
+}
 
 adminRoutes.use('*', async (c, next) => {
   const user = c.get('user');
@@ -120,6 +125,11 @@ adminRoutes.delete('/assets/:id', async (c) => {
   const now = new Date().toISOString();
 
   await c.env.DB.batch([
+    c.env.DB.prepare(
+      `UPDATE screens
+       SET content_version = content_version + 1, updated_at = ?
+       WHERE id IN (SELECT screen_id FROM screen_items WHERE asset_id = ?)`
+    ).bind(now, assetId),
     c.env.DB.prepare('DELETE FROM screen_items WHERE asset_id = ?').bind(assetId),
     c.env.DB.prepare(
       `UPDATE assets SET status = 'removed', reject_reason = ?, updated_at = ? WHERE id = ?`
@@ -138,6 +148,60 @@ adminRoutes.delete('/assets/:id', async (c) => {
   });
 
   return c.json({ ok: true });
+});
+
+adminRoutes.get('/media', async (c) => {
+  const kind = (c.req.query('kind') || 'image').toLowerCase();
+  const q = (c.req.query('q') || '').trim().toLowerCase();
+  const limit = Math.max(1, Math.min(200, Number(c.req.query('limit')) || 60));
+  const offset = Math.max(0, Number(c.req.query('offset')) || 0);
+
+  const where: string[] = [`a.status = 'ready'`];
+  const binds: unknown[] = [];
+
+  if (kind === 'image' || kind === 'video') {
+    where.push('a.kind = ?');
+    binds.push(kind);
+  }
+  if (q) {
+    where.push('(LOWER(a.name) LIKE ? OR LOWER(u.email) LIKE ? OR LOWER(COALESCE(u.full_name, \'\')) LIKE ?)');
+    binds.push(`%${q}%`, `%${q}%`, `%${q}%`);
+  }
+
+  const whereSql = where.join(' AND ');
+
+  const totalRow = await c.env.DB.prepare(
+    `SELECT COUNT(*) as c
+     FROM assets a
+     JOIN users u ON u.id = a.user_id
+     WHERE ${whereSql}`
+  )
+    .bind(...binds)
+    .first<{ c: number }>();
+
+  const rows = await c.env.DB.prepare(
+    `SELECT a.id, a.name, a.kind, a.mime, a.size, a.width, a.height, a.duration, a.r2_key, a.created_at,
+            u.id as user_id, u.email as owner_email, u.full_name as owner_name, u.status as owner_status
+     FROM assets a
+     JOIN users u ON u.id = a.user_id
+     WHERE ${whereSql}
+     ORDER BY a.created_at DESC
+     LIMIT ? OFFSET ?`
+  )
+    .bind(...binds, limit, offset)
+    .all<any>();
+
+  const items = (rows.results ?? []).map((r: any) => ({
+    ...r,
+    media_url: buildMediaUrl(c.env, r.r2_key),
+  }));
+
+  return c.json({
+    total: totalRow?.c ?? 0,
+    limit,
+    offset,
+    items,
+  });
 });
 
 adminRoutes.get('/reports', async (c) => {

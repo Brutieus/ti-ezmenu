@@ -312,6 +312,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <Link to="/support" style={{ color: 'var(--ink-body)' }}>
               Support
             </Link>
+            <a href="mailto:support@totallyimpressivemke.com" style={{ color: 'var(--ink-body)' }}>
+              support@totallyimpressivemke.com
+            </a>
           </div>
         </div>
       </footer>

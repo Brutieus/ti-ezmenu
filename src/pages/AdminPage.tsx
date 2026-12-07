@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ShieldAlert, Search, Trash2, Ban, CheckCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ShieldAlert, Search, Trash2, Ban, CheckCircle, Images } from 'lucide-react';
 import { apiFetch, formatBytes } from '../lib/api';
 
 export function AdminPage() {
@@ -57,9 +58,23 @@ export function AdminPage() {
 
   return (
     <div className="container">
-      <h1 style={{ marginTop: 0, display: 'flex', alignItems: 'center', gap: 10 }}>
-        <ShieldAlert size={24} color="var(--gold-bright)" /> Admin Console
-      </h1>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: 12,
+          marginBottom: 18,
+        }}
+      >
+        <h1 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 10 }}>
+          <ShieldAlert size={24} color="var(--gold-bright)" /> Admin Console
+        </h1>
+        <Link to="/admin/media" className="btn btn-gold">
+          <Images size={17} /> Moderate Uploaded Images
+        </Link>
+      </div>
 
       {err && <div className="alert alert-error">{err}</div>}
       {msg && <div className="alert alert-success">{msg}</div>}

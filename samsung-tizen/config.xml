@@ -6,7 +6,7 @@
   <icon src="icon.png"/>
   <name>TI EZMenu</name>
   <description>Digital menu board player for restaurants, cafes, and businesses. Pair via QR code or sign in directly on your Samsung Smart TV to display 1080p menu images and H.264 promo videos.</description>
-  <author href="https://tiezmenu.com">Brad</author>
+  <author href="https://tiezmenu.com" email="support@totallyimpressivemke.com">Brad</author>
 
   <!-- Cross-origin network access to TI EZMenu API & R2 Media CDN -->
   <access origin="https://tiezmenu.com" subdomains="true"/>

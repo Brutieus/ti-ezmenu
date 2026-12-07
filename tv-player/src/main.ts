@@ -261,6 +261,7 @@ function showWelcomeScreen(): void {
     '      <button type="button" id="btn-tv-signin" class="tv-btn tv-btn-primary tv-focusable">Sign in with Email</button>' +
     '      <button type="button" id="btn-tv-signup" class="tv-btn tv-focusable">Create Free Account</button>' +
     '      <button type="button" id="btn-refresh-qr" class="tv-btn tv-focusable">Refresh Pairing Code</button>' +
+    '      <p style="margin:14px 0 0;font-size:15px;color:#6B7280;">Support: <strong style="color:#1C1F23;">support@totallyimpressivemke.com</strong></p>' +
     '    </div>' +
     '  </div>' +
     '</div>';

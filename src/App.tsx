@@ -12,6 +12,7 @@ import { AccountPage } from './pages/AccountPage';
 import { ActivatePage } from './pages/ActivatePage';
 import { HelpPage, LegalPage, SupportPage } from './pages/HelpAndLegalPages';
 import { AdminPage } from './pages/AdminPage';
+import { AdminMediaPage } from './pages/AdminMediaPage';
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -89,6 +90,14 @@ export function App() {
                 <RequireAuth>
                   <AccountPage />
                 </RequireAuth>
+              }
+            />
+            <Route
+              path="/admin/media"
+              element={
+                <RequireAdmin>
+                  <AdminMediaPage />
+                </RequireAdmin>
               }
             />
             <Route

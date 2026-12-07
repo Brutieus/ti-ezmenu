@@ -101,6 +101,14 @@ export function LegalPage({ type }: { type: 'terms' | 'privacy' }) {
               Consumer Samsung Smart TVs are designed for general viewing and do not automatically launch third-party
               apps at power-on without user selection.
             </p>
+            <h3>Contact</h3>
+            <p style={{ color: 'var(--cream-muted)' }}>
+              Questions about these Terms? Email{' '}
+              <a href="mailto:support@totallyimpressivemke.com" style={{ fontWeight: 700 }}>
+                support@totallyimpressivemke.com
+              </a>
+              .
+            </p>
           </>
         ) : (
           <>
@@ -115,7 +123,11 @@ export function LegalPage({ type }: { type: 'terms' | 'privacy' }) {
             <p style={{ color: 'var(--cream-muted)' }}>
               Paired Samsung Smart TVs store only a revocable screen Bearer token and cached menu playlist metadata—never
               your email address or password. You can unpair any TV or permanently delete your account and all uploaded
-              media at any time from <code>/app/account</code>.
+              media at any time from <code>/app/account</code>. For privacy requests, contact{' '}
+              <a href="mailto:support@totallyimpressivemke.com" style={{ fontWeight: 700 }}>
+                support@totallyimpressivemke.com
+              </a>
+              .
             </p>
           </>
         )}
@@ -144,8 +156,11 @@ export function SupportPage() {
       <div className="card" style={{ marginBottom: 22 }}>
         <h1 style={{ marginTop: 0 }}>Customer Support</h1>
         <p style={{ color: 'var(--cream-muted)' }}>
-          Need help setting up your digital menus or Samsung Smart TV? Reach the TI EZMenu support desk at{' '}
-          <strong>support@tiezmenu.com</strong> (placeholder pending seller contact finalization).
+          Need help setting up your digital menus or Smart TV? Reach the TI EZMenu support desk at{' '}
+          <a href="mailto:support@totallyimpressivemke.com" style={{ fontWeight: 700 }}>
+            support@totallyimpressivemke.com
+          </a>
+          .
         </p>
       </div>
 
