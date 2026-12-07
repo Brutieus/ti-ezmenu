@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Terminal, Tv, Flag, CheckCircle2 } from 'lucide-react';
 import { apiFetch } from '../lib/api';
@@ -158,6 +158,11 @@ export function LegalPage({ type }: { type: 'terms' | 'privacy' }) {
             <p style={{ color: 'var(--stone)', fontSize: '0.9rem', marginTop: 0 }}>
               <strong>Effective date:</strong> December 6, 2026 &nbsp;•&nbsp; <strong>Last updated:</strong> December 6,
               2026
+              {' '}
+              &nbsp;•&nbsp;{' '}
+              <Link to="/privacy/ko" lang="ko" hrefLang="ko" style={{ fontWeight: 700 }}>
+                한국어
+              </Link>
             </p>
             <p style={{ color: 'var(--cream-muted)' }}>
               TI EZMenu (<code>tiezmenu.com</code> and the TI EZMenu Samsung TV app) is operated by{' '}
@@ -284,6 +289,160 @@ export function LegalPage({ type }: { type: 'terms' | 'privacy' }) {
             </p>
           </>
         )}
+      </div>
+    </div>
+  );
+}
+
+export function PrivacyKoPage() {
+  useEffect(() => {
+    const root = document.documentElement;
+    const previous = root.lang;
+    root.lang = 'ko';
+    return () => {
+      root.lang = previous || 'en';
+    };
+  }, []);
+
+  return (
+    <div className="container" lang="ko" style={{ maxWidth: 820 }}>
+      <div className="card" style={{ lineHeight: 1.7 }}>
+        <h1 style={{ marginTop: 0, marginBottom: 6 }}>TI EZMenu 개인정보 처리방침</h1>
+        <p style={{ color: 'var(--stone)', fontSize: '0.9rem', marginTop: 0 }}>
+          <strong>시행일:</strong> 2026년 12월 6일 &nbsp;•&nbsp; <strong>최종 수정일:</strong> 2026년 12월 6일
+        </p>
+        <p style={{ color: 'var(--cream-muted)' }}>
+          이 페이지는 영어 개인정보 처리방침의 한국어 번역입니다. 효력이 있는 정식 문서는{' '}
+          <Link to="/privacy" hrefLang="en" style={{ fontWeight: 700 }}>
+            영어 버전(/privacy)
+          </Link>
+          입니다.
+        </p>
+        <p style={{ color: 'var(--cream-muted)' }}>
+          TI EZMenu(<code>tiezmenu.com</code> 및 TI EZMenu 삼성 TV 앱)는 미국 Wisconsin주 Oak Creek에서{' '}
+          <strong>Totally Impressive</strong>라는 상호로 사업을 하는 <strong>Bradley Chappel</strong>이
+          운영합니다(&ldquo;당사&rdquo;, &ldquo;저희&rdquo;). 문의:{' '}
+          <a href="mailto:support@totallyimpressivemke.com" style={{ fontWeight: 700 }}>
+            support@totallyimpressivemke.com
+          </a>
+          .
+        </p>
+
+        <h3>수집하는 정보</h3>
+        <ul style={{ color: 'var(--cream-muted)', paddingLeft: 20 }}>
+          <li>
+            <strong>계정 정보:</strong> 이메일 주소, 안전하게 해시된 비밀번호(실제 비밀번호는 저장하지 않습니다),
+            그리고 직접 추가하는 경우 이름, 전화번호, 백업용 복구 이메일 주소.
+          </li>
+          <li>
+            <strong>선택하신 로그인 방법:</strong> 패스키 공개 키, 또는 Google이나 X로 로그인하는 경우 해당 계정의
+            ID와 이메일.
+          </li>
+          <li>
+            <strong>콘텐츠:</strong> 업로드하신 메뉴 이미지와 동영상, 그 이름, 그리고 스크린 이름 및 설정.
+          </li>
+          <li>
+            <strong>TV 및 기기 정보:</strong> TV가 연결되면 해당 스크린에 대한 철회 가능한 액세스 토큰, 플랫폼(예:
+            &ldquo;tizen&rdquo;), 앱 버전, 그리고 스크린이 마지막으로 접속한 시각을 저장합니다. TV 앱은 TV의
+            일련번호, 광고 ID, 시청 활동을 읽거나 전송하지 않습니다.
+          </li>
+          <li>
+            <strong>보안 및 서비스 로그:</strong> 로그인 시도, 요청 제한, 부정 이용 방지 및 계정 활동 로그를 위한
+            IP 주소와 시각.
+          </li>
+        </ul>
+
+        <h3>이용 목적</h3>
+        <p style={{ color: 'var(--cream-muted)' }}>
+          계정을 운영하고, 스크린에 메뉴를 표시하고, 계정 관련 이메일(인증, 비밀번호 재설정, 로그인 및 보안
+          안내)을 보내며, 서비스를 안전하게 유지하고, 부정 이용을 방지하며, 지원 요청에 응답하기 위해
+          사용합니다. 당사는 개인정보를 판매하거나 임대하지 않으며, 광고에 사용하지 않습니다. 앱에는 광고가
+          없습니다.
+        </p>
+
+        <h3>콘텐츠 검토 및 관리</h3>
+        <p style={{ color: 'var(--cream-muted)' }}>
+          업로드하신 콘텐츠는 해당 계정에만 공개되며 다른 고객에게는 표시되지 않습니다. 서비스를 안전하고
+          적법하게 유지하기 위해, TI EZMenu 직원과 자동화된 도구는 이미지, 동영상, 파일 이름, 스크린 이름을
+          포함하여 플랫폼에 업로드된 모든 콘텐츠에 접근하고, 열람하며, 검토할 수 있습니다. 이는 콘텐츠 관리와
+          안전, 신고나 부정 이용 의심 사례 조사, 이용약관 시행, 요청하신 문제 해결, 그리고 법령이 요구하는
+          경우를 위한 것입니다. 이용약관을 위반하는 콘텐츠(예: 불법, 권리 침해, 성적으로 노골적인, 혐오 또는
+          폭력적인 자료, 또는 악성코드)는 삭제하거나 비활성화할 수 있으며, 해당 계정을 정지할 수 있습니다.
+          법령이 요구하는 경우, 불법 콘텐츠를 관할 당국에 신고할 수 있습니다.
+        </p>
+
+        <h3>당사를 대신하여 처리하는 자</h3>
+        <ul style={{ color: 'var(--cream-muted)', paddingLeft: 20 }}>
+          <li>
+            <strong>Cloudflare</strong>는 웹사이트, API, 데이터베이스, 미디어 저장소를 호스팅하고, Turnstile 봇
+            방지 검사를 제공합니다.
+          </li>
+          <li>
+            <strong>Resend</strong>는 계정 관련 이메일을 발송합니다.
+          </li>
+          <li>
+            <strong>Google</strong> 및 <strong>X</strong> — 해당 서비스로 로그인을 선택한 경우에만 해당합니다.
+          </li>
+        </ul>
+        <p style={{ color: 'var(--cream-muted)' }}>
+          당사는 서비스 운영을 위해 위 제공업체와만 정보를 공유하거나, 법령이 요구하는 경우에 공유합니다.
+        </p>
+
+        <h3>쿠키</h3>
+        <p style={{ color: 'var(--cream-muted)' }}>
+          웹사이트는 로그인 상태를 유지하기 위해 로그인 세션 쿠키 하나를 사용합니다. 광고 또는 추적 쿠키는
+          사용하지 않습니다. TV 앱은 스크린 토큰과 재생목록 사본을 TV에 저장하여, 잠시 오프라인 상태에서도 계속
+          동작할 수 있게 합니다.
+        </p>
+
+        <h3>보관 기간</h3>
+        <p style={{ color: 'var(--cream-muted)' }}>
+          계정이 유지되는 동안 보관합니다. 계정 설정(
+          <Link to="/app/account" style={{ fontWeight: 700 }}>
+            tiezmenu.com/app/account
+          </Link>
+          )에서 언제든지 업로드를 삭제하거나, TV 연결을 해제하거나, 계정과 업로드된 모든 미디어를 영구적으로
+          삭제할 수 있습니다. 보안 로그는 최대 12개월간 보관한 뒤 삭제됩니다. 백업은 완전히 삭제되기까지 최대
+          30일이 걸릴 수 있습니다.
+        </p>
+
+        <h3>귀하의 선택과 권리</h3>
+        <p style={{ color: 'var(--cream-muted)' }}>
+          계정 설정에서 정보를 열람하고 수정할 수 있으며,{' '}
+          <a href="mailto:support@totallyimpressivemke.com" style={{ fontWeight: 700 }}>
+            support@totallyimpressivemke.com
+          </a>
+          으로 이메일을 보내 데이터 사본, 정정 또는 삭제를 요청할 수 있습니다. 개인정보 관련 법률이 있는 주(예:
+          California)의 거주자에게도 이러한 권리가 있으며, 당사는 그 권리를 행사하신다고 해서 달리 대우하지
+          않습니다.
+        </p>
+
+        <h3>아동</h3>
+        <p style={{ color: 'var(--cream-muted)' }}>
+          TI EZMenu는 비즈니스용 도구이며 13세 미만 아동을 대상으로 하지 않습니다. 당사는 고의로 아동의 정보를
+          수집하지 않습니다. 아동이 정보를 제공한 것으로 생각되시면 연락해 주시기 바랍니다. 해당 정보를
+          삭제하겠습니다.
+        </p>
+
+        <h3>보안</h3>
+        <p style={{ color: 'var(--cream-muted)' }}>
+          비밀번호는 해시 처리되며, 연결은 HTTPS를 사용합니다. TV 액세스 토큰은 TV에서 로그아웃하거나 웹사이트에서
+          연결을 해제하여 언제든지 철회할 수 있습니다.
+        </p>
+
+        <h3>변경</h3>
+        <p style={{ color: 'var(--cream-muted)' }}>
+          본 방침을 변경하는 경우 위의 날짜를 업데이트하며, 중요한 변경이 있을 때에는 계정 소유자에게 이메일을
+          보냅니다.
+        </p>
+
+        <h3>문의</h3>
+        <p style={{ color: 'var(--cream-muted)', marginBottom: 0 }}>
+          <a href="mailto:support@totallyimpressivemke.com" style={{ fontWeight: 700 }}>
+            support@totallyimpressivemke.com
+          </a>{' '}
+          — Bradley Chappel / Totally Impressive, 6631 Bobolink Rd., Racine, WI
+        </p>
       </div>
     </div>
   );

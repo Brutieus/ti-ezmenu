@@ -10,7 +10,7 @@ import { LibraryPage } from './pages/LibraryPage';
 import { ScreensPage } from './pages/ScreensPage';
 import { AccountPage } from './pages/AccountPage';
 import { ActivatePage } from './pages/ActivatePage';
-import { HelpPage, LegalPage, SupportPage } from './pages/HelpAndLegalPages';
+import { HelpPage, LegalPage, PrivacyKoPage, SupportPage } from './pages/HelpAndLegalPages';
 import { AdminPage } from './pages/AdminPage';
 import { AdminMediaPage } from './pages/AdminMediaPage';
 
@@ -58,6 +58,7 @@ export function App() {
             <Route path="/app/help" element={<HelpPage />} />
             <Route path="/terms" element={<LegalPage type="terms" />} />
             <Route path="/privacy" element={<LegalPage type="privacy" />} />
+            <Route path="/privacy/ko" element={<PrivacyKoPage />} />
             <Route path="/support" element={<SupportPage />} />
 
             <Route
