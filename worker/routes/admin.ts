@@ -84,7 +84,7 @@ adminRoutes.patch('/users/:id/screen-limit', async (c) => {
   const actor = c.get('user')!;
   const targetId = c.req.param('id');
   const { screen_limit } = (await c.req.json().catch(() => ({}))) as { screen_limit?: number };
-  const limit = Math.max(1, Math.min(100, Math.round(Number(screen_limit) || 4)));
+  const limit = Math.max(1, Math.min(100, Math.round(Number(screen_limit) || 2)));
   await c.env.DB.prepare('UPDATE users SET screen_limit = ? WHERE id = ?').bind(limit, targetId).run();
   await writeAuditLog(c.env.DB, { userId: targetId, actorId: actor.id, action: 'admin.screen_limit_changed', detail: { limit } });
   return c.json({ ok: true, screen_limit: limit });

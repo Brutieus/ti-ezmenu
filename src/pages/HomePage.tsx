@@ -668,7 +668,7 @@ export function HomePage() {
                 3. Play on Your TVs
               </h3>
               <p style={{ margin: 0, color: 'var(--ink-body)', fontSize: '0.96rem' }}>
-                Pair up to 4 Samsung Smart TVs (2018+) via phone QR code or in-TV remote login. Run auto-looping
+                Pair up to 2 Samsung Smart TVs (2018+) via phone QR code or in-TV remote login. Run auto-looping
                 slideshows, 90° vertical menus, or browse grids.
               </p>
             </div>
@@ -705,11 +705,11 @@ export function HomePage() {
           <div className="grid-4" style={{ marginBottom: 24 }}>
             <div className="card" style={{ padding: 24 }}>
               <div style={{ fontSize: '2.1rem', fontWeight: 900, color: '#D99B00', lineHeight: 1.1, marginBottom: 6 }}>
-                4 Screens
+                2 Screens
               </div>
               <div style={{ fontWeight: 800, marginBottom: 6 }}>Included Per Account</div>
               <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--ink-body)' }}>
-                Independently control Breakfast, Lunch, Bar, or Drive-Thru menus across up to 4 TV displays.
+                Independently control Breakfast, Lunch, Bar, or Drive-Thru menus across up to 2 TV displays.
               </p>
             </div>
 
@@ -858,11 +858,11 @@ export function HomePage() {
                 $0 Free Launch Plan — Everything Included
               </h2>
               <p style={{ margin: '0 0 14px', color: 'var(--ink-body)', fontSize: '1rem' }}>
-                Launch up to 4 digital menu TVs with 1 GB of HD image & video storage completely free.
+                Launch up to 2 digital menu TVs with 1 GB of HD image & video storage completely free.
               </p>
               <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', fontSize: '0.9rem', fontWeight: 600 }}>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <CheckCircle2 size={16} color="#16A34A" /> 4 Paired TV Screens
+                  <CheckCircle2 size={16} color="#16A34A" /> 2 Paired TV Screens
                 </span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                   <CheckCircle2 size={16} color="#16A34A" /> 100 Named Menus (1 GB)

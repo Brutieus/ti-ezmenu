@@ -18,7 +18,7 @@ import { apiFetch } from '../lib/api';
 
 export function ScreensPage() {
   const [screens, setScreens] = useState<any[]>([]);
-  const [screenLimit, setScreenLimit] = useState(4);
+  const [screenLimit, setScreenLimit] = useState(2);
   const [library, setLibrary] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [newScreenName, setNewScreenName] = useState('');
@@ -31,7 +31,7 @@ export function ScreensPage() {
     try {
       const [scrRes, libRes] = await Promise.all([apiFetch('/api/screens'), apiFetch('/api/assets')]);
       setScreens(scrRes.screens || []);
-      setScreenLimit(scrRes.screen_limit || 4);
+      setScreenLimit(scrRes.screen_limit || 2);
       setLibrary(libRes.assets || []);
     } catch (e: any) {
       setError(e.message);

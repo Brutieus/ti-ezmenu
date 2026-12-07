@@ -187,7 +187,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
           <p style={{ margin: 0, color: 'var(--cream-muted)', fontSize: '0.9rem' }}>
             {mode === 'login'
               ? 'Sign in with Passkey (fingerprint), Google, X, or your email & password.'
-              : 'Get 4 TV screens and 1 GB of HD menu storage free.'}
+              : 'Get 2 TV screens and 1 GB of HD menu storage free.'}
           </p>
         </div>
 

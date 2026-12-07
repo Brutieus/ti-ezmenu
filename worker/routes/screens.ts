@@ -68,7 +68,7 @@ screensRoutes.get('/', async (c) => {
   });
 });
 
-// Create Screen (atomic screen_limit check -> 409 screen_limit on 5th screen)
+// Create Screen (atomic screen_limit check -> 409 screen_limit when limit reached)
 screensRoutes.post('/', async (c) => {
   const user = c.get('user')!;
   const body = (await c.req.json().catch(() => ({}))) as {

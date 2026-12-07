@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS users (
   role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin')),
   status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'suspended')),
   failed_login_count INTEGER NOT NULL DEFAULT 0,
-  screen_limit INTEGER NOT NULL DEFAULT 4,
+  screen_limit INTEGER NOT NULL DEFAULT 2,
   storage_quota_bytes INTEGER NOT NULL DEFAULT 1073741824, -- 1 GiB
   storage_used_bytes INTEGER NOT NULL DEFAULT 0,
   file_limit INTEGER NOT NULL DEFAULT 100,

@@ -84,7 +84,7 @@ export function LegalPage({ type }: { type: 'terms' | 'privacy' }) {
           <>
             <h1 style={{ marginTop: 0, marginBottom: 6 }}>TI EZMenu Terms of Service</h1>
             <p style={{ color: 'var(--stone)', fontSize: '0.9rem', marginTop: 0 }}>
-              <strong>Effective date:</strong> December 6, 2026 &nbsp;•&nbsp; <strong>Last updated:</strong> December 6,
+              <strong>Effective date:</strong> December 6, 2026 &nbsp;•&nbsp; <strong>Last updated:</strong> December 7,
               2026
             </p>
             <p style={{ color: 'var(--cream-muted)' }}>
@@ -105,7 +105,7 @@ export function LegalPage({ type }: { type: 'terms' | 'privacy' }) {
             </p>
             <ul style={{ color: 'var(--cream-muted)', paddingLeft: 20 }}>
               <li>
-                <strong>Paired TV screens:</strong> up to 4 screens per account
+                <strong>Paired TV screens:</strong> up to 2 screens per account
               </li>
               <li>
                 <strong>Uploaded files:</strong> up to 100 files per account

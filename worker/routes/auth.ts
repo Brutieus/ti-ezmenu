@@ -226,8 +226,8 @@ authRoutes.post('/signup', async (c) => {
     const pwHash = await hashPassword(password);
 
     await c.env.DB.prepare(
-      `INSERT INTO users (id, email, password_hash, full_name, phone, role)
-       VALUES (?, ?, ?, ?, ?, 'user')`
+      `INSERT INTO users (id, email, password_hash, full_name, phone, role, screen_limit)
+       VALUES (?, ?, ?, ?, ?, 'user', 2)`
     )
       .bind(userId, email, pwHash, fullName.value, (body.phone || '').trim())
       .run();
@@ -1014,8 +1014,8 @@ authRoutes.get('/oauth/:provider/callback', async (c) => {
       const adminGoogleEmail = (c.env.ADMIN_GOOGLE_EMAIL || 'slyguy133@sbcglobal.com').trim().toLowerCase();
       const role = provider === 'google' && providerEmail === adminGoogleEmail ? 'admin' : 'user';
       await c.env.DB.prepare(
-        `INSERT INTO users (id, email, email_verified_at, password_hash, full_name, role)
-         VALUES (?, ?, ?, NULL, ?, ?)`
+        `INSERT INTO users (id, email, email_verified_at, password_hash, full_name, role, screen_limit)
+         VALUES (?, ?, ?, NULL, ?, ?, 2)`
       )
         .bind(targetUserId, providerEmail, now, providerName, role)
         .run();

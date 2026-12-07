@@ -154,7 +154,7 @@ let pairingData: {
 let tvPollToken: string | null = null;
 let tvAccountToken: string | null = null;
 let claimableScreens: { id: string; name: string; play_mode: string }[] = [];
-let claimScreenLimit = 4;
+let claimScreenLimit = 2;
 
 // Playback state
 let currentSlideIndex = 0;
@@ -442,7 +442,7 @@ function showEmailAuthForm(mode: 'signin' | 'signup', errorMsg?: string): void {
         if (res.data.account_token) {
           tvAccountToken = res.data.account_token;
           claimableScreens = res.data.screens || [];
-          claimScreenLimit = res.data.screen_limit || 4;
+          claimScreenLimit = res.data.screen_limit || 2;
           showClaimScreen();
         }
       })
@@ -527,7 +527,7 @@ function showCheckEmailScreen(emailAddr: string, intervalSec: number, notice?: s
         if (res.data?.status === 'verified' && res.data.account_token) {
           tvAccountToken = res.data.account_token;
           claimableScreens = res.data.screens || [];
-          claimScreenLimit = res.data.screen_limit || 4;
+          claimScreenLimit = res.data.screen_limit || 2;
           showClaimScreen();
           return;
         }
