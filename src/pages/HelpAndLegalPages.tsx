@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Terminal, Tv, Flag, CheckCircle2 } from 'lucide-react';
 import { apiFetch } from '../lib/api';
 
@@ -78,56 +79,208 @@ export function HelpPage() {
 export function LegalPage({ type }: { type: 'terms' | 'privacy' }) {
   return (
     <div className="container" style={{ maxWidth: 820 }}>
-      <div className="card">
-        <span className="badge badge-amber" style={{ marginBottom: 10 }}>
-          Draft Marked for Legal Review before Production Launch
-        </span>
+      <div className="card" style={{ lineHeight: 1.7 }}>
         {type === 'terms' ? (
           <>
-            <h1 style={{ marginTop: 0 }}>TI EZMenu — Terms of Service</h1>
-            <p style={{ color: 'var(--cream-muted)' }}>
-              Welcome to <strong>TI EZMenu</strong> (<code>tiezmenu.com</code>). By creating an account or pairing a
-              Samsung Smart TV or web display, you agree to upload only menu images and promotional videos that you own
-              or have permission to display publicly in your establishment.
+            <h1 style={{ marginTop: 0, marginBottom: 6 }}>TI EZMenu Terms of Service</h1>
+            <p style={{ color: 'var(--stone)', fontSize: '0.9rem', marginTop: 0 }}>
+              <strong>Effective date:</strong> December 6, 2026 &nbsp;•&nbsp; <strong>Last updated:</strong> December 6,
+              2026
             </p>
-            <h3>Acceptable Content & Account Limits</h3>
             <p style={{ color: 'var(--cream-muted)' }}>
-              Accounts include up to 4 paired screens, 100 uploaded files, and 1 GB of media storage during our free
-              launch period. Illegal, infringing, deceptive, or harmful media is strictly prohibited and subject to
-              immediate takedown and account suspension.
+              Welcome to <strong>TI EZMenu</strong> (<code>tiezmenu.com</code> and the TI EZMenu Smart TV app),
+              operated by <strong>Bradley Chappel, doing business as Totally Impressive</strong>, Oak Creek, Wisconsin,
+              USA (&ldquo;we&rdquo;, &ldquo;us&rdquo;). By creating an account or pairing a Smart TV or web display, you
+              agree to these Terms of Service and our{' '}
+              <Link to="/privacy" style={{ fontWeight: 700 }}>
+                Privacy Policy
+              </Link>
+              . You agree to upload only menu images and promotional videos that you own or have permission to display
+              publicly in your establishment.
             </p>
+
+            <h3>Account &amp; Upload Limits</h3>
+            <p style={{ color: 'var(--cream-muted)', marginBottom: 8 }}>
+              Standard TI EZMenu accounts enforce the following limits:
+            </p>
+            <ul style={{ color: 'var(--cream-muted)', paddingLeft: 20 }}>
+              <li>
+                <strong>Paired TV screens:</strong> up to 4 screens per account
+              </li>
+              <li>
+                <strong>Uploaded files:</strong> up to 100 files per account
+              </li>
+              <li>
+                <strong>Total storage:</strong> up to 1 GB per account
+              </li>
+              <li>
+                <strong>Image uploads:</strong> PNG or JPEG up to 10 MB per file (maximum 4096 px per side)
+              </li>
+              <li>
+                <strong>Video uploads:</strong> H.264 MP4 up to 95 MB per file (maximum 1920×1080 or 1080×1920 at 30
+                fps)
+              </li>
+            </ul>
+
+            <h3>Acceptable Content</h3>
+            <p style={{ color: 'var(--cream-muted)' }}>
+              Illegal, infringing, deceptive, sexually explicit, hateful, violent, or harmful material—and any malware
+              or abusive uploads—are strictly prohibited.
+            </p>
+
+            <h3>Content Review and Removal</h3>
+            <p style={{ color: 'var(--cream-muted)' }}>
+              TI EZMenu staff and automated tools may access, view, and review any uploaded content (including images,
+              videos, file names, and screen names) for moderation, safety, abuse investigation, Terms enforcement,
+              customer support, and legal compliance. We may remove or disable content, or suspend or terminate accounts,
+              that violate these Terms, and we may report illegal content to the appropriate authorities when required by
+              law.
+            </p>
+
             <h3>Consumer TV Notice</h3>
             <p style={{ color: 'var(--cream-muted)' }}>
               Consumer Samsung Smart TVs are designed for general viewing and do not automatically launch third-party
               apps at power-on without user selection.
             </p>
+
             <h3>Contact</h3>
-            <p style={{ color: 'var(--cream-muted)' }}>
+            <p style={{ color: 'var(--cream-muted)', marginBottom: 0 }}>
               Questions about these Terms? Email{' '}
               <a href="mailto:support@totallyimpressivemke.com" style={{ fontWeight: 700 }}>
                 support@totallyimpressivemke.com
-              </a>
-              .
+              </a>{' '}
+              — Bradley Chappel / Totally Impressive, 6631 Bobolink Rd., Racine, WI.
             </p>
           </>
         ) : (
           <>
-            <h1 style={{ marginTop: 0 }}>TI EZMenu — Privacy Policy</h1>
-            <p style={{ color: 'var(--cream-muted)' }}>
-              <strong>TI EZMenu</strong> collects only the information needed to operate your digital menu account and
-              paired screens: your email address, optional backup recovery emails, optional name and phone number,
-              authentication credentials (hashed passwords, WebAuthn public keys, or linked Google/X account identifiers),
-              and the menu images/videos you upload.
+            <h1 style={{ marginTop: 0, marginBottom: 6 }}>TI EZMenu Privacy Policy</h1>
+            <p style={{ color: 'var(--stone)', fontSize: '0.9rem', marginTop: 0 }}>
+              <strong>Effective date:</strong> December 6, 2026 &nbsp;•&nbsp; <strong>Last updated:</strong> December 6,
+              2026
             </p>
-            <h3>TV Device Storage & Security</h3>
             <p style={{ color: 'var(--cream-muted)' }}>
-              Paired Samsung Smart TVs store only a revocable screen Bearer token and cached menu playlist metadata—never
-              your email address or password. You can unpair any TV or permanently delete your account and all uploaded
-              media at any time from <code>/app/account</code>. For privacy requests, contact{' '}
+              TI EZMenu (<code>tiezmenu.com</code> and the TI EZMenu Samsung TV app) is operated by{' '}
+              <strong>Bradley Chappel, doing business as Totally Impressive</strong>, Oak Creek, Wisconsin, USA
+              (&ldquo;we&rdquo;, &ldquo;us&rdquo;). Questions:{' '}
               <a href="mailto:support@totallyimpressivemke.com" style={{ fontWeight: 700 }}>
                 support@totallyimpressivemke.com
               </a>
               .
+            </p>
+
+            <h3>What we collect</h3>
+            <ul style={{ color: 'var(--cream-muted)', paddingLeft: 20 }}>
+              <li>
+                <strong>Account details:</strong> your email address, a securely hashed password (we never store your
+                actual password), and, if you add them, your name, phone number and backup recovery email addresses.
+              </li>
+              <li>
+                <strong>Sign-in methods you choose:</strong> passkey public keys, or the account ID and email from
+                Google or X if you sign in with them.
+              </li>
+              <li>
+                <strong>Your content:</strong> the menu images and videos you upload, their names, and your screen names
+                and settings.
+              </li>
+              <li>
+                <strong>TV and device information:</strong> when a TV is connected we store a revocable access token for
+                that screen, the platform (for example &ldquo;tizen&rdquo;) and the app version, and when the screen
+                last checked in. The TV app does not read or send your TV&apos;s serial number, advertising ID or
+                viewing activity.
+              </li>
+              <li>
+                <strong>Security and service logs:</strong> IP addresses and timestamps for sign-in attempts, rate
+                limiting, abuse prevention and an account activity log.
+              </li>
+            </ul>
+
+            <h3>How we use it</h3>
+            <p style={{ color: 'var(--cream-muted)' }}>
+              To run your account, show your menus on your screens, send account emails (verification, password reset,
+              sign-in and security notices), keep the service secure, prevent abuse, and answer support requests. We do
+              not sell or rent your personal information, and we do not use it for advertising. The app has no ads.
+            </p>
+
+            <h3>Content review and moderation</h3>
+            <p style={{ color: 'var(--cream-muted)' }}>
+              Your uploads are private to your account and are not shown to other customers. To keep the service safe
+              and lawful, TI EZMenu staff and automated tools can access, view and review any content uploaded to the
+              platform, including images, videos, file names and screen names. We do this for content moderation and
+              safety, to investigate reports or suspected abuse, to enforce our Terms of Service, to troubleshoot
+              problems you ask us to help with, and when required by law. We may remove or disable content, or suspend
+              an account, that violates our Terms (for example illegal, infringing, sexually explicit, hateful or violent
+              material, or malware). Where the law requires, we may report illegal content to the appropriate
+              authorities.
+            </p>
+
+            <h3>Who processes it for us</h3>
+            <ul style={{ color: 'var(--cream-muted)', paddingLeft: 20 }}>
+              <li>
+                <strong>Cloudflare</strong> hosts the website, API, database and media storage, and provides the
+                Turnstile anti-bot check.
+              </li>
+              <li>
+                <strong>Resend</strong> delivers our account emails.
+              </li>
+              <li>
+                <strong>Google</strong> and <strong>X</strong>, only if you choose to sign in with them.
+              </li>
+            </ul>
+            <p style={{ color: 'var(--cream-muted)' }}>
+              We share information only with these providers to run the service, or when the law requires it.
+            </p>
+
+            <h3>Cookies</h3>
+            <p style={{ color: 'var(--cream-muted)' }}>
+              The website uses one sign-in session cookie to keep you logged in. We do not use advertising or tracking
+              cookies. The TV app stores its screen token and a copy of your playlist on the TV so it can keep running
+              briefly offline.
+            </p>
+
+            <h3>How long we keep it</h3>
+            <p style={{ color: 'var(--cream-muted)' }}>
+              While your account is open. You can delete any upload, disconnect any TV, or permanently delete your
+              account and all uploaded media at any time from Account settings (
+              <Link to="/app/account" style={{ fontWeight: 700 }}>
+                tiezmenu.com/app/account
+              </Link>
+              ). Security logs are kept for up to 12 months and then deleted. Backups may take up to 30 days to clear.
+            </p>
+
+            <h3>Your choices and rights</h3>
+            <p style={{ color: 'var(--cream-muted)' }}>
+              You can view and update your information in Account settings, or email{' '}
+              <a href="mailto:support@totallyimpressivemke.com" style={{ fontWeight: 700 }}>
+                support@totallyimpressivemke.com
+              </a>{' '}
+              to ask for a copy of your data, a correction, or deletion. Residents of states with privacy laws (such as
+              California) have these rights too, and we will not treat you differently for using them.
+            </p>
+
+            <h3>Children</h3>
+            <p style={{ color: 'var(--cream-muted)' }}>
+              TI EZMenu is a business tool and is not directed to children under 13. We do not knowingly collect
+              children&apos;s information; if you believe a child gave us information, contact us and we will delete it.
+            </p>
+
+            <h3>Security</h3>
+            <p style={{ color: 'var(--cream-muted)' }}>
+              Passwords are hashed, connections use HTTPS, and TV access tokens can be revoked at any time by signing
+              the TV out or disconnecting it on the website.
+            </p>
+
+            <h3>Changes</h3>
+            <p style={{ color: 'var(--cream-muted)' }}>
+              If we change this policy we will update the date above and, for significant changes, email account owners.
+            </p>
+
+            <h3>Contact</h3>
+            <p style={{ color: 'var(--cream-muted)', marginBottom: 0 }}>
+              <a href="mailto:support@totallyimpressivemke.com" style={{ fontWeight: 700 }}>
+                support@totallyimpressivemke.com
+              </a>{' '}
+              — Bradley Chappel / Totally Impressive, 6631 Bobolink Rd., Racine, WI
             </p>
           </>
         )}

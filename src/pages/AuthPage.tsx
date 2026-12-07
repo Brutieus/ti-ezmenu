@@ -307,10 +307,23 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
             </button>
 
             {mode === 'signup' && (
-              <p style={{ fontSize: '0.78rem', color: 'var(--stone)', textAlign: 'center', marginTop: 12 }}>
-                Want fingerprint sign-in? Once signed up, tap <strong>Add Passkey</strong> on your Account page to link
-                Touch ID, Face ID, or Windows Hello.
-              </p>
+              <>
+                <p style={{ fontSize: '0.78rem', color: 'var(--stone)', textAlign: 'center', marginTop: 12 }}>
+                  By creating an account, you agree to the{' '}
+                  <Link to="/terms" style={{ fontWeight: 600 }}>
+                    Terms of Service
+                  </Link>{' '}
+                  and{' '}
+                  <Link to="/privacy" style={{ fontWeight: 600 }}>
+                    Privacy Policy
+                  </Link>
+                  .
+                </p>
+                <p style={{ fontSize: '0.78rem', color: 'var(--stone)', textAlign: 'center', marginTop: 8 }}>
+                  Want fingerprint sign-in? Once signed up, tap <strong>Add Passkey</strong> on your Account page to link
+                  Touch ID, Face ID, or Windows Hello.
+                </p>
+              </>
             )}
           </form>
         ) : (

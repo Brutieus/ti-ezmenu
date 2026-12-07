@@ -262,6 +262,10 @@ function showWelcomeScreen(): void {
     '      <button type="button" id="btn-tv-signup" class="tv-btn tv-focusable">Create Free Account</button>' +
     '      <button type="button" id="btn-refresh-qr" class="tv-btn tv-focusable">Refresh Pairing Code</button>' +
     '      <p style="margin:14px 0 0;font-size:15px;color:#6B7280;">Support: <strong style="color:#1C1F23;">support@totallyimpressivemke.com</strong></p>' +
+    '      <p style="margin:6px 0 0;font-size:14px;color:#6B7280;">' +
+    '        <a href="' + escapeHtml(apiUrl('/terms')) + '" target="_blank" rel="noreferrer" style="color:#1C1F23;font-weight:700;text-decoration:underline;">Terms of Service</a> (tiezmenu.com/terms) &bull; ' +
+    '        <a href="' + escapeHtml(apiUrl('/privacy')) + '" target="_blank" rel="noreferrer" style="color:#1C1F23;font-weight:700;text-decoration:underline;">Privacy Policy</a> (tiezmenu.com/privacy)' +
+    '      </p>' +
     '    </div>' +
     '  </div>' +
     '</div>';
@@ -360,6 +364,11 @@ function showEmailAuthForm(mode: 'signin' | 'signup', errorMsg?: string): void {
       ? '<button type="button" id="btn-tv-forgot" class="tv-btn tv-focusable">Forgot Password?</button>'
       : '') +
     '    <button type="button" id="btn-tv-back" class="tv-btn tv-focusable">Back to QR Pairing</button>' +
+    (isSignup
+      ? '    <p style="margin:12px 0 0;font-size:14px;color:#6B7280;">By creating an account, you agree to the ' +
+        '<a href="' + escapeHtml(apiUrl('/terms')) + '" target="_blank" rel="noreferrer" style="color:#1C1F23;font-weight:700;text-decoration:underline;">Terms</a> (tiezmenu.com/terms) and ' +
+        '<a href="' + escapeHtml(apiUrl('/privacy')) + '" target="_blank" rel="noreferrer" style="color:#1C1F23;font-weight:700;text-decoration:underline;">Privacy Policy</a> (tiezmenu.com/privacy).</p>'
+      : '') +
     '  </div>' +
     '</div>';
 
