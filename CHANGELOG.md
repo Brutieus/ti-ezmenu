@@ -2,6 +2,7 @@
 
 ## 2026-12-14
 
+- 2026-12-14: Billing & Plans page now always shows "2 Active TV Screens" for the beta plan; existing accounts keep their current screen limits.
 - Deployed the Billing & Plans page from commit 68621e9 ("Add Billing & Plans page for free beta launch and upcoming subscription tiers"). New public routes `/billing` and `/app/billing`, a "Billing" link in the signed-in nav, a "Billing & Plans" footer link, and a "View Billing & Future Plans" button on the Account page (plan label now reads "Beta Launch Tier (Free)"). The page states the beta is free with no card required, shows the account's screen, upload and storage limits, and lists upcoming Pro & Multi-Screen plans as "Pricing TBA". No payment collection.
 
 ## 2026-12-07

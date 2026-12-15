@@ -6,7 +6,6 @@ import { formatBytes } from '../lib/api';
 
 export function BillingPage() {
   const { user } = useAuth();
-  const screenLimit = user?.screen_limit ?? 2;
   const fileLimit = user?.file_limit ?? 100;
   const storageQuota = user?.storage_quota_bytes ?? 1073741824;
 
@@ -48,7 +47,7 @@ export function BillingPage() {
             <div style={{ fontSize: '0.78rem', color: 'var(--stone)', fontWeight: 600 }}>Current Plan</div>
             <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--ivory)' }}>Beta Launch ($0/mo)</div>
             <div style={{ fontSize: '0.8rem', color: '#15803D', fontWeight: 700, marginTop: 2 }}>
-              Active • {screenLimit} TV Screens
+              Active • 2 Active TV Screens
             </div>
           </div>
         )}
@@ -109,7 +108,7 @@ export function BillingPage() {
               <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <CheckCircle2 size={16} color="#16A34A" />
                 <span>
-                  Up to <strong>{screenLimit} Paired TV Screens</strong> per account
+                  Up to <strong>2 Active TV Screens</strong> per account
                 </span>
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
